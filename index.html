@@ -1,659 +1,736 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cronograma 2027 — ENAMED & Ciclo Clínico</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>ENAMED 2027 — Command Center (36 Semanas)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            emerald: {
-              50: '#ECFDF5',
-              100: '#D1FAE5',
-              200: '#A7F3D0',
-              300: '#6EE7B7',
-              400: '#34D399',
-              500: '#10B981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065F46',
-              900: '#064E3B',
+            navy: {
+              850: '#131C2E',
+              900: '#0F172A',
+              950: '#090E1A',
             }
           }
         }
       }
-    }
+    };
   </script>
   <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #F8FAFC;
-      color: #0F172A;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-    /* Custom Checkbox */
-    .custom-check {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 18px;
-      height: 18px;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 5px;
-      background-color: #FFFFFF;
-      cursor: pointer;
-      display: inline-grid;
-      place-content: center;
-      transition: all 0.15s ease;
-      flex-shrink: 0;
-    }
-    .custom-check:hover {
-      border-color: #059669;
-    }
-    .custom-check:checked {
-      background-color: #059669;
-      border-color: #059669;
-    }
-    .custom-check:checked::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-    /* Number input clean */
-    input[type=number]::-webkit-inner-spin-button,
-    input[type=number]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type=number] {
-      -moz-appearance: textfield;
-    }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.6); }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-20 md:pb-10">
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Brand -->
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 flex-shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-          </svg>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-64 bg-white dark:bg-navy-900 border-r border-slate-200/80 dark:border-slate-800 z-50 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+    <!-- Brand -->
+    <div class="h-16 px-5 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-extrabold text-sm shadow-sm">
+          E27
         </div>
-        <div class="truncate">
-          <h1 class="text-sm sm:text-base font-semibold text-slate-900 tracking-tight truncate">Cronograma 2027</h1>
-          <p class="text-xs text-slate-500 truncate">ENAMED & Ciclo Clínico • UFPB</p>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">ENAMED 2027</div>
+          <div class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Command Center</div>
+        </div>
+      </div>
+      <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+      <button data-tab="overview" onclick="switchTab('overview')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span class="truncate">Visão Geral</span>
+      </button>
+
+      <button data-tab="schedule" onclick="switchTab('schedule')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <span class="flex items-center gap-3 truncate">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span class="truncate">Cronograma</span>
+        </span>
+        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">36</span>
+      </button>
+
+      <button data-tab="mocks" onclick="switchTab('mocks')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <span class="flex items-center gap-3 truncate">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="truncate">Simulados (5h)</span>
+        </span>
+        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400">3</span>
+      </button>
+
+      <button data-tab="audit" onclick="switchTab('audit')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span class="truncate">Auditoria da Matriz</span>
+      </button>
+
+      <button data-tab="errors" onclick="switchTab('errors')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <span class="flex items-center gap-3 truncate">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="truncate">Caderno de Erros</span>
+        </span>
+        <span id="sidebar-error-count" class="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-400">0</span>
+      </button>
+
+      <button data-tab="ufpb" onclick="switchTab('ufpb')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all">
+        <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span class="truncate">Grade UFPB (P7 & P8)</span>
+      </button>
+    </nav>
+
+    <!-- Sidebar Footer Progress -->
+    <div class="p-4 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
+      <div class="flex items-center justify-between text-xs">
+        <span class="text-slate-500 dark:text-slate-400 font-medium">Progresso (36 Sem)</span>
+        <span id="sidebar-pct" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">0%</span>
+      </div>
+      <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="sidebar-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div class="text-[10px] text-slate-400 dark:text-slate-500 leading-tight">
+        Jan–Set/2027 • Portaria INEP nº 478/2025
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="lg:pl-64 min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 h-16 bg-white/90 dark:bg-navy-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <!-- Editable Exam Date & Countdown -->
+        <div class="flex items-center gap-2 sm:gap-3 bg-slate-100/80 dark:bg-navy-850 border border-slate-200/80 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5">
+          <label for="exam-date-input" class="hidden sm:inline text-[11px] font-semibold text-slate-500 dark:text-slate-400">Prova:</label>
+          <input type="date" id="exam-date-input" onchange="updateExamDate(this.value)" class="bg-transparent font-mono text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer" />
+          <span class="h-4 w-px bg-slate-300 dark:bg-slate-700"></span>
+          <span id="countdown-badge" class="font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">Calculando...</span>
         </div>
       </div>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/70" id="desktop-nav">
-        <button data-tab="overview" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-          Visão Geral
-        </button>
-        <button data-tab="schedule" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-          Cronograma (48 Sem)
-        </button>
-        <button data-tab="routine" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          Semana Padrão
-        </button>
-        <button data-tab="subjects" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          Matérias P7 & P8
-        </button>
-      </nav>
-
-      <!-- Actions (Backup / Settings) -->
+      <!-- Right Controls -->
       <div class="flex items-center gap-2">
-        <button onclick="openBackupModal()" title="Backup e Configurações" class="p-2 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 transition-colors flex items-center gap-1.5 text-xs font-medium">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <button onclick="openBackupModal()" title="Backup JSON" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-850 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span class="hidden sm:inline">Backup</span>
         </button>
+
+        <button onclick="toggleTheme()" id="theme-btn" title="Alternar Tema" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-850 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Main Content Container -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-    <!-- Tab 1: Visão Geral -->
-    <section id="tab-overview" class="tab-section space-y-6"></section>
+    <!-- Tab Panels Container -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+      <section id="tab-overview" class="tab-panel space-y-6 fade-in"></section>
+      <section id="tab-schedule" class="tab-panel hidden space-y-6 fade-in"></section>
+      <section id="tab-mocks" class="tab-panel hidden space-y-6 fade-in"></section>
+      <section id="tab-audit" class="tab-panel hidden space-y-6 fade-in"></section>
+      <section id="tab-errors" class="tab-panel hidden space-y-6 fade-in"></section>
+      <section id="tab-ufpb" class="tab-panel hidden space-y-6 fade-in"></section>
+    </main>
+  </div>
 
-    <!-- Tab 2: Cronograma Anual -->
-    <section id="tab-schedule" class="tab-section hidden space-y-5"></section>
-
-    <!-- Tab 3: Semana Padrão -->
-    <section id="tab-routine" class="tab-section hidden space-y-6"></section>
-
-    <!-- Tab 4: Matérias P7 & P8 -->
-    <section id="tab-subjects" class="tab-section hidden space-y-6"></section>
-  </main>
-
-  <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5">
-    <div class="grid grid-cols-4 gap-1" id="mobile-nav">
-      <button data-tab="overview" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-medium transition-colors gap-1">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-        Geral
-      </button>
-      <button data-tab="schedule" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-medium transition-colors gap-1">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-        48 Sem
-      </button>
-      <button data-tab="routine" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-medium transition-colors gap-1">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        Rotina
-      </button>
-      <button data-tab="subjects" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-lg text-[11px] font-medium transition-colors gap-1">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-        P7 & P8
-      </button>
-    </div>
-  </nav>
-
-  <!-- Backup / Settings Modal -->
-  <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-5">
+  <!-- Backup Modal -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-semibold text-slate-900">Dados e Backup</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Seu progresso é salvo automaticamente neste navegador.</p>
-        </div>
-        <button onclick="closeBackupModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Backup & Restauração (JSON)</h3>
+        <button onclick="closeBackupModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-
-      <div class="space-y-3">
-        <button onclick="exportData()" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 transition-colors text-left">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-            </div>
-            <div>
-              <div class="text-sm font-medium text-slate-900">Exportar Backup (JSON)</div>
-              <div class="text-xs text-slate-500">Baixar cópia de segurança do progresso</div>
-            </div>
-          </div>
-          <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="9 18 15 12 9 6"/></svg>
+      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        Seus dados são salvos automaticamente no navegador. Exporte um arquivo JSON periodicamente para manter uma cópia de segurança das 36 semanas, simulados, erros e grade UFPB.
+      </p>
+      <div class="space-y-2.5 pt-1">
+        <button onclick="exportJSON()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors flex items-center justify-center gap-2">
+          Exportar Backup (.json)
         </button>
-
-        <label class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 transition-colors text-left cursor-pointer">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-            </div>
-            <div>
-              <div class="text-sm font-medium text-slate-900">Importar Backup (JSON)</div>
-              <div class="text-xs text-slate-500">Restaurar dados de um arquivo salvo</div>
-            </div>
-          </div>
-          <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
-          <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="9 18 15 12 9 6"/></svg>
+        <label class="w-full py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+          Importar Backup (.json)
+          <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
         </label>
-
-        <div class="pt-2 border-t border-slate-100">
-          <div id="reset-initial">
-            <button onclick="showResetConfirm()" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50/50 text-sm font-medium transition-colors">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-              Resetar todo o progresso
-            </button>
-          </div>
-          <div id="reset-confirm" class="hidden bg-red-50 border border-red-200 rounded-xl p-3 space-y-2.5">
-            <p class="text-xs text-red-700 font-medium">Tem certeza? Isso apagará todas as marcações, notas e porcentagens de acerto.</p>
-            <div class="flex gap-2">
-              <button onclick="hideResetConfirm()" class="flex-1 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:bg-slate-50">Cancelar</button>
-              <button onclick="confirmReset()" class="flex-1 py-1.5 rounded-lg bg-red-600 text-xs font-medium text-white hover:bg-red-700">Sim, apagar tudo</button>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden items-center gap-2.5 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium transition-all">
-    <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-    <span id="toast-msg">Salvo</span>
-  </div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold shadow-lg"></div>
 
   <script>
     // =========================================================================
-    // 1. DADOS ESTRUTURAIS (48 Semanas, Grandes Áreas ENAMED e Disciplinas UFPB)
+    // 1. DADOS OFICIAIS (PORTARIA INEP Nº 478/2025) & 36 SEMANAS
     // =========================================================================
+
+    const OFFICIAL_AREAS = [
+      { id: 'CM',  name: 'Clínica Médica', weight: 22, color: '#10B981' },
+      { id: 'PED', name: 'Pediatria', weight: 16, color: '#3B82F6' },
+      { id: 'GO',  name: 'Ginecologia e Obstetrícia', weight: 16, color: '#EC4899' },
+      { id: 'SC',  name: 'Saúde Coletiva', weight: 14, color: '#8B5CF6' },
+      { id: 'MFC', name: 'Medicina de Família e Comunidade', weight: 11, color: '#14B8A6' },
+      { id: 'SM',  name: 'Saúde Mental', weight: 11, color: '#F59E0B' },
+      { id: 'CIR', name: 'Cirurgia Geral', weight: 10, color: '#EF4444' }
+    ];
+
+    const COMPETENCIES = [
+      { id: 'I',    name: 'Equidade e diversidade' },
+      { id: 'II',   name: 'Diagnóstico clínico e propedêutica' },
+      { id: 'III',  name: 'Exames complementares (uso racional)' },
+      { id: 'IV',   name: 'Planejamento terapêutico colaborativo' },
+      { id: 'V',    name: 'Urgências e emergências' },
+      { id: 'VI',   name: 'Intervenção coletiva e planejamento em saúde' },
+      { id: 'VII',  name: 'Educação, promoção e vigilância em saúde' },
+      { id: 'VIII', name: 'Políticas de saúde, SUS e redes de atenção' },
+      { id: 'IX',   name: 'Registro e documentos médicos (DO, CAT, prontuário)' },
+      { id: 'X',    name: 'Ética médica, bioética e sigilo profissional' },
+      { id: 'XI',   name: 'Educação permanente, MBE e leitura crítica' },
+      { id: 'XII',  name: 'Novas tecnologias, telessaúde e sistemas de informação' }
+    ];
+
+    const SUS_SCENARIOS = [
+      'APS', 'RUE', 'Materno-Infantil', 'RAPS', 'Crônicas', 'Reabilitação'
+    ];
+
+    const ART8_DOMAINS = [
+      { id: 1,  name: 'Bases moleculares, celulares e fisiopatologia aplicada' },
+      { id: 2,  name: 'Ciclo de vida e processos fisiológicos do desenvolvimento' },
+      { id: 3,  name: 'Determinantes sociais, culturais, psicológicos e ecológicos' },
+      { id: 4,  name: 'Ética, bioética, relação médico-paciente e segurança de dados' },
+      { id: 5,  name: 'Direitos humanos e inclusão nos princípios do SUS' },
+      { id: 6,  name: 'Semiologia médica adequada às fases da vida' },
+      { id: 7,  name: 'Habilidades de comunicação com paciente, família e equipe' },
+      { id: 8,  name: 'Registro e documentação médica' },
+      { id: 9,  name: 'Propedêutica e diagnóstico de doenças e agravos' },
+      { id: 10, name: 'Terapêutica de problemas de saúde e agravos' },
+      { id: 11, name: 'Prognóstico e prevenção nas redes de atenção' },
+      { id: 12, name: 'Reabilitação física e psicossocial e autocuidado' },
+      { id: 13, name: 'Promoção e educação em saúde' },
+      { id: 14, name: 'Políticas de saúde e Sistema Único de Saúde (SUS)' },
+      { id: 15, name: 'Planejamento e gestão de serviços de saúde' },
+      { id: 16, name: 'Epidemiologia, indicadores de saúde e sistemas de informação' },
+      { id: 17, name: 'Vigilância em saúde e controle de agravos' },
+      { id: 18, name: 'Saúde ambiental e ocupacional' },
+      { id: 19, name: 'Liderança colaborativa, decisão compartilhada e equipe' },
+      { id: 20, name: 'Metodologia científica, MBE e análise crítica' },
+      { id: 21, name: 'Tecnologias de comunicação, informação e saúde digital' }
+    ];
 
     const WEEKS_DATA = [
-      // Q1 (Jan–Mar | P7 — Revisão Base P5/P6)
-      { id: 1, q: 'Q1', area: 'Obstetrícia', majorArea: 'GO', priority: 'Alta', topic: 'Assistência pré-natal e Síndromes hipertensivas (Pré-eclâmpsia/Eclâmpsia/HELLP)' },
-      { id: 2, q: 'Q1', area: 'Clínica Médica', sub: 'Cardio', majorArea: 'CM', priority: 'Alta', topic: 'Hipertensão Arterial Sistêmica (HAS) e Insuficiência Cardíaca' },
-      { id: 3, q: 'Q1', area: 'Ginecologia', majorArea: 'GO', priority: 'Alta', topic: 'Rastreamento de CA de colo uterino (HPV) e CA de mama' },
-      { id: 4, q: 'Q1', area: 'Clínica Médica', sub: 'Endócrino', majorArea: 'CM', priority: 'Alta', topic: 'Diabetes Mellitus (diagnóstico, escalonamento, CAD/EHH e pé diabético)' },
-      { id: 5, q: 'Q1', area: 'Clínica Médica', sub: 'Pneumo', majorArea: 'CM', priority: 'Alta', topic: 'Asma e DPOC (classificação, manejo e exacerbações)' },
-      { id: 6, q: 'Q1', area: 'Clínica Médica', sub: 'Nefro', majorArea: 'CM', priority: 'Alta', topic: 'Lesão Renal Aguda (LRA) e Doença Renal Crônica (DRC)' },
-      { id: 7, q: 'Q1', area: 'Preventiva/Saúde Mental', sub: 'MFC', majorArea: 'PREV', priority: 'Alta', topic: 'Princípios e leis do SUS, Redes de Atenção e Processo Saúde-Doença' },
-      { id: 8, q: 'Q1', area: 'Cirurgia', sub: 'Digestório', majorArea: 'CIR', priority: 'Alta', topic: 'Hemorragia digestiva (HDA/HDB) e Doença ulcerosa péptica' },
-      { id: 9, q: 'Q1', area: 'Obstetrícia', majorArea: 'GO', priority: 'Alta', topic: 'Diabetes Gestacional e Hemorragias da 1ª e 2ª metade' },
-      { id: 10, q: 'Q1', area: 'Clínica Médica', sub: 'Cardio', majorArea: 'CM', priority: 'Alta', topic: 'Síndrome Coronariana Aguda (IAM) e Fibrilação Atrial' },
-      { id: 11, q: 'Q1', area: 'Ginecologia', majorArea: 'GO', priority: 'Alta', topic: 'Vulvovaginites, DIP, ISTs e Sangramento Uterino Anormal (SUA)' },
-      { id: 12, q: 'Q1', area: 'Cirurgia', sub: 'Uro + Tegumentar', majorArea: 'CIR', priority: 'Média', topic: 'ITU, Litíase renal, HPB e Hanseníase' },
+      // CICLO 1 (Sem 1–12)
+      { id: 1,  cycle: 'C1', title: 'SUS, Leis Orgânicas, Financiamento, Determinantes Sociais e Participação Social', areas: ['SC', 'MFC'], competencias: ['I', 'VI', 'VII', 'VIII'], cenarios_sus: ['APS'], dominios_art8: [2, 3, 5, 13, 14, 15] },
+      { id: 2,  cycle: 'C1', title: '6 Redes de Atenção (APS, RUE, RAPS, Materno-Infantil, Crônicas, Reabilitação), Referência/Contrarreferência e Acolhimento', areas: ['SC', 'MFC'], competencias: ['VI', 'VII', 'VIII'], cenarios_sus: ['APS', 'RUE', 'RAPS', 'Crônicas', 'Reabilitação'], dominios_art8: [3, 5, 13, 14, 15, 19] },
+      { id: 3,  cycle: 'C1', title: 'Infectologia I — Arboviroses, Zoonoses, Medicina Tropical, Sepse e Choque Séptico', areas: ['CM', 'SC'], competencias: ['II', 'III', 'IV', 'V', 'VII'], cenarios_sus: ['APS', 'RUE'], dominios_art8: [1, 6, 9, 10, 17] },
+      { id: 4,  cycle: 'C1', title: 'Infectologia II — Sífilis (Adquirida/Gestacional), Hepatites Virais, Meningites, HIV/Oportunistas, Tuberculose e IRAS', areas: ['CM', 'SC'], competencias: ['II', 'III', 'IV', 'V', 'VII', 'IX'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 8, 9, 10, 17] },
+      { id: 5,  cycle: 'C1', title: 'Cardiologia I — HAS, Insuficiência Cardíaca, SCA (com/sem supra) e Emergências Cardiovasculares/PCR', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 9, 10, 11] },
+      { id: 6,  cycle: 'C1', title: 'Cardiologia II — Arritmias/Fibrilação Atrial, Valvopatias (inclusive na gestação) e Doenças Vasculares Periféricas', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['RUE', 'Crônicas', 'Materno-Infantil'], dominios_art8: [1, 6, 9, 10, 11] },
+      { id: 7,  cycle: 'C1', title: 'Pneumologia — Asma, DPOC, PAC, Derrame Pleural, TEP e Insuficiência Respiratória', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 9, 10] },
+      { id: 8,  cycle: 'C1', title: 'Nefrologia — DHE (Sódio/Potássio), Distúrbios Ácido-Base, LRA, DRC, Síndromes Nefrítica/Nefrótica e ITU', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 9, 10] },
+      { id: 9,  cycle: 'C1', title: 'Saúde Mental I — Exame Psíquico, Depressão, Transtorno Bipolar, Ansiedade/TOC e Psicofarmacologia', areas: ['SM', 'MFC'], competencias: ['I', 'II', 'IV', 'VIII'], cenarios_sus: ['APS', 'RAPS'], dominios_art8: [3, 4, 6, 7, 9, 10] },
+      { id: 10, cycle: 'C1', title: 'Saúde Mental II — Psicose/Esquizofrenia na RAPS, Suicídio/Autoagressão, Emergências Psiquiátricas e Legislação/Internação', areas: ['SM', 'MFC'], competencias: ['I', 'II', 'IV', 'V', 'VIII', 'X'], cenarios_sus: ['RAPS', 'RUE', 'Reabilitação'], dominios_art8: [3, 4, 5, 9, 10, 12] },
+      { id: 11, cycle: 'C1', title: 'Planejamento em Saúde, Indicadores, Sistemas de Informação (SIM/SINASC/SINAN/e-SUS), Notificação Compulsória e Vigilância', areas: ['SC'], competencias: ['VI', 'VII', 'IX', 'XII'], cenarios_sus: ['APS'], dominios_art8: [8, 15, 16, 17, 21] },
+      { id: 12, cycle: 'C1', isMock: true, mockId: 1, title: 'Revisão Ciclo 1 + SIMULADO 1 (ENAMED 2025 Oficial — 100q em 5h)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [3,4,6,8,9,10,14,16,17] },
 
-      // Q2 (Abr–Jun | P7 — Segunda Camada P5/P6)
-      { id: 13, q: 'Q2', area: 'Cirurgia', sub: 'Digestório', majorArea: 'CIR', priority: 'Alta', topic: 'Doenças da via biliar (Colecistite, Colangite e Pancreatite biliar)' },
-      { id: 14, q: 'Q2', area: 'Preventiva/Saúde Mental', sub: 'MFC', majorArea: 'PREV', priority: 'Alta', topic: 'Vigilância em Saúde, Notificação Compulsória e Níveis de Prevenção' },
-      { id: 15, q: 'Q2', area: 'Clínica Médica', sub: 'Pneumo', majorArea: 'CM', priority: 'Alta', topic: 'Pneumonias (PAC/PAH), Derrame Pleural e TEP' },
-      { id: 16, q: 'Q2', area: 'Obstetrícia', majorArea: 'GO', priority: 'Alta', topic: 'Assistência ao Trabalho de Parto, Partograma e Hemorragia Pós-Parto' },
-      { id: 17, q: 'Q2', area: 'Cirurgia', sub: 'Digestório', majorArea: 'CIR', priority: 'Alta', topic: 'Abdome Agudo (Apendicite, Diverticulite e Obstrução Intestinal)' },
-      { id: 18, q: 'Q2', area: 'Clínica Médica', sub: 'Endócrino', majorArea: 'CM', priority: 'Média', topic: 'Tireoide (Hipo/Hipertireoidismo e Nódulos) e Dislipidemias' },
-      { id: 19, q: 'Q2', area: 'Ginecologia', majorArea: 'GO', priority: 'Alta', topic: 'Anticoncepção (Critérios OMS), Climatério e SOP' },
-      { id: 20, q: 'Q2', area: 'Clínica Médica', sub: 'Digestório', majorArea: 'CM', priority: 'Alta', topic: 'Cirrose hepática, Hipertensão portal e Complicações (PBE/Encefalopatia)' },
-      { id: 21, q: 'Q2', area: 'Preventiva/Saúde Mental', sub: 'MFC', majorArea: 'PREV', priority: 'Alta', topic: 'Epidemiologia básica (Estudos epidemiológicos e Testes diagnósticos)' },
-      { id: 22, q: 'Q2', area: 'Clínica Médica', sub: 'Nefro', majorArea: 'CM', priority: 'Média', topic: 'Glomerulopatias, Síndrome Nefrótica/Nefrítica e Distúrbios Hidroeletrolíticos' },
-      { id: 23, q: 'Q2', area: 'Clínica Médica', sub: 'Oncologia/Uro', majorArea: 'CM', priority: 'Média', topic: 'Rastreamentos oncológicos gerais, CA de próstata e Emergências oncológicas' },
-      { id: 24, q: 'Q2', area: 'Simulado', sub: 'Revisão Q1–Q2', majorArea: 'SIM', priority: 'Alta', topic: 'Bloco misto de 40 questões (P5 + P6) + Revisão de erros acumulados' },
+      // CICLO 2 (Sem 13–24)
+      { id: 13, cycle: 'C2', title: 'Endocrinologia — Diabetes Mellitus (Ambulatorial, Insulina, CAD/EHH), Tireoide, Adrenal/Cálcio e Obesidade', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 9, 10, 11] },
+      { id: 14, cycle: 'C2', title: 'Hematologia — Anemias (Ferropriva, Megaloblástica, Falciforme/Crise Álgica) e Coagulopatias', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 9, 10, 11] },
+      { id: 15, cycle: 'C2', title: 'Gastroenterologia e Hepatologia — DRGE, Doença Ulcerosa, HDA/HDB, Cirrose/Hipertensão Portal/Esquistossomose e DII', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [6, 9, 10] },
+      { id: 16, cycle: 'C2', title: 'Cirurgia Digestiva — Vias Biliares (Colecistite, Colangite/Tokyo), Pancreatite Aguda/Biliar e Abdome Agudo', areas: ['CIR', 'CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['RUE'], dominios_art8: [6, 9, 10] },
+      { id: 17, cycle: 'C2', title: 'Pediatria I — Puericultura, Aleitamento Materno, Crescimento, DNPM e Imunizações (PNI)', areas: ['PED'], competencias: ['II', 'IV', 'VII'], cenarios_sus: ['APS', 'Materno-Infantil'], dominios_art8: [2, 6, 9, 10, 11, 13] },
+      { id: 18, cycle: 'C2', title: 'Pediatria II — Neonatologia: Reanimação Neonatal, Icterícia e Sepse Neonatal Precoce/Tardia', areas: ['PED'], competencias: ['II', 'IV', 'V'], cenarios_sus: ['Materno-Infantil', 'RUE'], dominios_art8: [2, 6, 9, 10, 11] },
+      { id: 19, cycle: 'C2', title: 'Obstetrícia I — Pré-natal Habitual e Alto Risco, Síndromes Hipertensivas, DMG e Infecções Gestacionais (Sífilis, HIV, TORCH)', areas: ['GO'], competencias: ['II', 'III', 'IV', 'V', 'VII'], cenarios_sus: ['APS', 'Materno-Infantil'], dominios_art8: [6, 9, 10, 11, 13] },
+      { id: 20, cycle: 'C2', title: 'Obstetrícia II — Hemorragias da 1ª e 2ª Metades, Trabalho de Parto e Assistência ao Puerpério', areas: ['GO'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['Materno-Infantil', 'RUE'], dominios_art8: [6, 9, 10, 11] },
+      { id: 21, cycle: 'C2', title: 'Trauma (ATLS) — Politraumatizado, Trauma Torácico, Abdominal, TCE e Queimados', areas: ['CIR'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['RUE'], dominios_art8: [6, 9, 10] },
+      { id: 22, cycle: 'C2', title: 'Perioperatório (ASA/Mallampati), Feridas/Cicatrização, Ortopedia Prevalente e Cirurgia Pediátrica', areas: ['CIR', 'PED'], competencias: ['II', 'III', 'IV'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [6, 9, 10] },
+      { id: 23, cycle: 'C2', title: 'MBE, Metodologia Científica e Testes Diagnósticos (Desenhos de Estudo, Sensibilidade/Especificidade, VPP/VPN, RR/OR/NNT)', areas: ['SC'], competencias: ['III', 'VII', 'XI'], cenarios_sus: ['APS'], dominios_art8: [16, 20] },
+      { id: 24, cycle: 'C2', isMock: true, mockId: 2, title: 'Revisão Ciclo 2 + SIMULADO 2 (Revalida INEP Recente — 100q em 5h)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [6,9,10,11,16,20] },
 
-      // Q3 (Jul–Set | P8 — Entrada dos Temas Fortes do P7 + Manutenção)
-      { id: 25, q: 'Q3', area: 'Pediatria', majorArea: 'PED', priority: 'Alta', topic: 'Puericultura, Crescimento, Desenvolvimento e Aleitamento Materno' },
-      { id: 26, q: 'Q3', area: 'Pediatria', majorArea: 'PED', priority: 'Alta', topic: 'Imunizações (Calendário PNI, atrasos e eventos adversos)' },
-      { id: 27, q: 'Q3', area: 'Clínica Médica', sub: 'Infecto/DIP', majorArea: 'CM', priority: 'Alta', topic: 'Sepse e Choque Séptico (manejo inicial e bundles)' },
-      { id: 28, q: 'Q3', area: 'Pediatria', sub: 'Neonatologia', majorArea: 'PED', priority: 'Alta', topic: 'Neonatologia — Reanimação neonatal, Icterícia e Sepse Neonatal' },
-      { id: 29, q: 'Q3', area: 'Clínica Médica', sub: 'Infecto/DIP', majorArea: 'CM', priority: 'Alta', topic: 'Tuberculose, HIV/AIDS e Arboviroses (Dengue/Chikungunya/Zika)' },
-      { id: 30, q: 'Q3', area: 'Pediatria', majorArea: 'PED', priority: 'Alta', topic: 'Doenças respiratórias na infância (Pneumonia, Bronquiolite e IVAS)' },
-      { id: 31, q: 'Q3', area: 'Clínica Médica', sub: 'Hemato', majorArea: 'CM', priority: 'Alta', topic: 'Anemias (Ferropriva, Megaloblástica, Falciforme e Hemolíticas)' },
-      { id: 32, q: 'Q3', area: 'Pediatria', majorArea: 'PED', priority: 'Alta', topic: 'Doenças exantemáticas, Desidratação e Diarreia aguda' },
-      { id: 33, q: 'Q3', area: 'Clínica Médica', sub: 'Urgências', majorArea: 'CM', priority: 'Alta', topic: 'ACLS, Parada Cardiorrespiratória e Intoxicações Exógenas' },
-      { id: 34, q: 'Q3', area: 'Pediatria', majorArea: 'PED', priority: 'Média', topic: 'Transtornos do neurodesenvolvimento (TDAH/TEA/TOD) e Maus-tratos na infância' },
-      { id: 35, q: 'Q3', area: 'Cirurgia', sub: 'Pediatria', majorArea: 'CIR', priority: 'Média', topic: 'Urgências em Cirurgia Pediátrica (Invaginação, Estenose hipertrófica do piloro, Hérnias)' },
-      { id: 36, q: 'Q3', area: 'Simulado', sub: 'Revisão Q3', majorArea: 'SIM', priority: 'Alta', topic: 'Bloco misto de 50 questões (Clínica, GO, Pediatria, Cirurgia e Preventiva)' },
-
-      // Q4 (Out–Dez | P8 — Integração P8 + Mini-simulados ENAMED)
-      { id: 37, q: 'Q4', area: 'Cirurgia', sub: 'Trauma', majorArea: 'CIR', priority: 'Alta', topic: 'ATLS — Atendimento Inicial ao Politraumatizado e Choque Hemorrágico' },
-      { id: 38, q: 'Q4', area: 'Clínica Médica', sub: 'Neuro', majorArea: 'CM', priority: 'Alta', topic: 'AVC Isquêmico/Hemorrágico, Cefaleias e Crises Epilépticas' },
-      { id: 39, q: 'Q4', area: 'Preventiva/Saúde Mental', sub: 'Psiquiatria', majorArea: 'PREV', priority: 'Alta', topic: 'Depressão, Transtornos de Ansiedade e Risco de Suicídio na APS' },
-      { id: 40, q: 'Q4', area: 'Simulado', sub: 'Quinzenal 1', majorArea: 'SIM', priority: 'Alta', topic: 'Mini-simulado ENAMED (50 questões mistas) + Revisão ativa de erros' },
-      { id: 41, q: 'Q4', area: 'Cirurgia', sub: 'Trauma', majorArea: 'CIR', priority: 'Alta', topic: 'Trauma Torácico, Trauma Abdominal e TCE' },
-      { id: 42, q: 'Q4', area: 'Preventiva/Saúde Mental', sub: 'Psiquiatria', majorArea: 'PREV', priority: 'Alta', topic: 'Transtornos por uso de álcool/substâncias e Psicose/Urgências psiquiátricas' },
-      { id: 43, q: 'Q4', area: 'Clínica Médica', sub: 'Reumato', majorArea: 'CM', priority: 'Média', topic: 'Artrite Reumatoide, LES, Gota e Lombalgias' },
-      { id: 44, q: 'Q4', area: 'Simulado', sub: 'Quinzenal 2', majorArea: 'SIM', priority: 'Alta', topic: 'Mini-simulado ENAMED (50 questões mistas) + Revisão ativa de erros' },
-      { id: 45, q: 'Q4', area: 'Clínica Médica', sub: 'Geriatria', majorArea: 'CM', priority: 'Média', topic: 'Grandes Síndromes Geriátricas, Delirium, Demências e Polifarmácia' },
-      { id: 46, q: 'Q4', area: 'Cirurgia', sub: 'Especialidades', majorArea: 'CIR', priority: 'Média', topic: 'Ortopedia (Fraturas expostas/Síndrome compartimental), Oftalmo (Olho vermelho) e Otorrino' },
-      { id: 47, q: 'Q4', area: 'Preventiva/Saúde Mental', sub: 'Ética', majorArea: 'PREV', priority: 'Alta', topic: 'Código de Ética Médica, Declaração de Óbito e Políticas para Populações Vulneráveis' },
-      { id: 48, q: 'Q4', area: 'Simulado', sub: 'Final 2027', majorArea: 'SIM', priority: 'Alta', topic: 'Simulado Completo Estilo ENAMED (100 questões) + Balanço Anual para 2028' }
+      // CICLO 3 (Sem 25–36)
+      { id: 25, cycle: 'C3', title: 'Ginecologia I — Planejamento Familiar, Contracepção (DIU, Implante, Critérios de Elegibilidade), Rastreamento CA Colo/HPV e Mama', areas: ['GO', 'MFC'], competencias: ['I', 'II', 'III', 'IV', 'VII'], cenarios_sus: ['APS', 'Materno-Infantil'], dominios_art8: [5, 6, 9, 10, 11, 13] },
+      { id: 26, cycle: 'C3', title: 'Ginecologia II — ISTs/Corrimentos, Sangramento Uterino Anormal (SUA), SOP/Amenorreia, Endometriose e Infertilidade', areas: ['GO'], competencias: ['II', 'III', 'IV'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [6, 9, 10, 11] },
+      { id: 27, cycle: 'C3', title: 'Pediatria III — Emergências Pediátricas (Choque/Sepse, Desidratação, Crise Asmática, Convulsão, Anafilaxia, Maus-tratos)', areas: ['PED'], competencias: ['II', 'IV', 'V', 'IX', 'X'], cenarios_sus: ['RUE', 'APS'], dominios_art8: [4, 6, 8, 9, 10] },
+      { id: 28, cycle: 'C3', title: 'Pediatria IV — Doenças Prevalentes (PAC, Bronquiolite, Diarreia, TB Infantil, Exantemáticas), Crônicas e Neurodesenvolvimento (TDAH/TOD/TEA)', areas: ['PED', 'SM'], competencias: ['II', 'IV', 'VII'], cenarios_sus: ['APS', 'RAPS', 'Crônicas'], dominios_art8: [6, 9, 10, 12] },
+      { id: 29, cycle: 'C3', title: 'Neurologia e Reumatologia — AVC, Cefaleias, Epilepsia; AR, LES, Espondiloartrites, Gota, Fibromialgia e Vasculites', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas', 'Reabilitação'], dominios_art8: [6, 9, 10, 11, 12] },
+      { id: 30, cycle: 'C3', title: 'Dermatologia Ampliada — Hanseníase + Dermatoses Prevalentes (Micoses, Eczemas, Farmacodermias, Câncer de Pele, Escabiose)', areas: ['CM', 'MFC'], competencias: ['II', 'IV', 'VII'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [6, 9, 10, 11] },
+      { id: 31, cycle: 'C3', title: 'Oftalmologia, ORL, Geriatria e Cuidados Paliativos — Olho Vermelho, Glaucoma, Otites/Vertigem, Síndromes Geriátricas, Dor/Opioides e Paliativos na APS', areas: ['CM', 'MFC'], competencias: ['II', 'IV', 'V', 'VIII', 'X'], cenarios_sus: ['APS', 'Crônicas', 'Reabilitação'], dominios_art8: [4, 7, 9, 10, 12] },
+      { id: 32, cycle: 'C3', title: 'Saúde Mental III — Álcool/Substâncias (Redução de Danos), Transtornos Alimentares, Trauma/Luto, Sexualidade e Populações Vulneráveis', areas: ['SM', 'MFC'], competencias: ['I', 'II', 'IV', 'VIII', 'X'], cenarios_sus: ['APS', 'RAPS', 'Reabilitação'], dominios_art8: [3, 4, 5, 7, 9, 10, 12] },
+      { id: 33, cycle: 'C3', title: 'Saúde do Trabalhador (CEREST, CAT, LER/DORT, Pneumoconioses, Intoxicações) e Saúde Ambiental, Clima e Desastres', areas: ['SC', 'MFC'], competencias: ['I', 'VI', 'VII', 'VIII', 'IX'], cenarios_sus: ['APS', 'RUE'], dominios_art8: [3, 5, 8, 17, 18] },
+      { id: 34, cycle: 'C3', title: 'Ética Médica (CEM Arts. 73/74), Bioética, Documentos Médicos (DO, Prontuário), LGPD, Telessaúde e Trabalho Interprofissional', areas: ['MFC', 'SC'], competencias: ['IV', 'IX', 'X', 'XII'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [4, 7, 8, 19, 21] },
+      { id: 35, cycle: 'C3', isMock: true, mockId: 3, title: 'Revisão de Alta Rentabilidade + SIMULADO 3 (ENAMED 2026 Oficial — 100q em 5h)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [3,4,6,8,9,10,14,16,17,20] },
+      { id: 36, cycle: 'C3', isFinal: true, title: 'Fechamento Final, Revisão Cirúrgica do Caderno de Erros e Prontidão para a Prova (Sem estudo pós-prova)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21] }
     ];
 
-    const MAJOR_AREAS = [
-      { id: 'CM', name: 'Clínica Médica', weight: 28 },
-      { id: 'GO', name: 'Ginecologia e Obstetrícia', weight: 21 },
-      { id: 'CIR', name: 'Cirurgia Geral', weight: 19 },
-      { id: 'PED', name: 'Pediatria', weight: 19 },
-      { id: 'PREV', name: 'Preventiva / MFC / Saúde Mental', weight: 12 }
+    const MOCKS_META = [
+      { id: 1, weekId: 12, title: 'Simulado 1', ref: 'ENAMED 2025 Oficial', subtitle: 'Fechamento do Ciclo 1 (Sem 12)' },
+      { id: 2, weekId: 24, title: 'Simulado 2', ref: 'Revalida INEP Recente', subtitle: 'Fechamento do Ciclo 2 (Sem 24)' },
+      { id: 3, weekId: 35, title: 'Simulado 3', ref: 'ENAMED 2026 Oficial', subtitle: 'Véspera da Prova (Sem 35)' }
     ];
 
-    const SUBJECTS_DATA = {
-      P7: [
-        { id: 'p7_ped', name: 'Pediatria Clínica', ch: 150, yield: 'Alto ENAMED', high: true },
-        { id: 'p7_dip', name: 'Doenças Infectoparasitárias', ch: 90, yield: 'Alto ENAMED', high: true },
-        { id: 'p7_hem', name: 'Hematologia e Hemoterapia', ch: 75, yield: 'Médio/Alto ENAMED', high: true },
-        { id: 'p7_neo', name: 'Neonatologia', ch: 30, yield: 'Alto ENAMED', high: true },
-        { id: 'p7_urg', name: 'Atendimento Inicial às Urgências Clínicas', ch: 30, yield: 'Alto ENAMED', high: true },
-        { id: 'p7_cirp', name: 'Cirurgia Pediátrica', ch: 30, yield: 'Médio', high: false },
-        { id: 'p7_eti', name: 'Ética e Bioética', ch: 30, yield: 'Médio', high: false },
-        { id: 'p7_img', name: 'Imaginologia Médica II', ch: 30, yield: 'Foco Faculdade', high: false },
-        { id: 'p7_gen', name: 'Iniciação à Genética Médica', ch: 30, yield: 'Foco Faculdade', high: false },
-        { id: 'p7_tcc', name: 'Elaboração do TCC', ch: 30, yield: 'Foco Faculdade', high: false }
-      ],
-      P8: [
-        { id: 'p8_neu', name: 'Doenças do SNC e Periférico (Neurologia)', ch: 75, yield: 'Alto ENAMED', high: true },
-        { id: 'p8_psi', name: 'Psiquiatria', ch: 60, yield: 'Alto ENAMED', high: true },
-        { id: 'p8_ger', name: 'Assistência à Saúde do Idoso', ch: 60, yield: 'Médio', high: false },
-        { id: 'p8_leg', name: 'Elementos de Medicina Legal', ch: 60, yield: 'Foco Faculdade', high: false },
-        { id: 'p8_tra', name: 'Urgências Cirúrgicas e Traumatológicas', ch: 45, yield: 'Alto ENAMED', high: true },
-        { id: 'p8_reu', name: 'Reumatologia', ch: 45, yield: 'Médio', high: false },
-        { id: 'p8_ort', name: 'Ortopedia e Traumatologia', ch: 45, yield: 'Médio', high: false },
-        { id: 'p8_oft', name: 'Oftalmologia', ch: 45, yield: 'Foco Faculdade', high: false },
-        { id: 'p8_oto', name: 'Otorrinolaringologia', ch: 45, yield: 'Foco Faculdade', high: false },
-        { id: 'p8_dil', name: 'Dilemas Éticos na Medicina Moderna', ch: 30, yield: 'Médio', high: false }
-      ]
-    };
+    const UFPB_COURSES = [
+      // P7 (2027.1)
+      { id: 'p7-ped',  period: 'P7', name: 'Pediatria Clínica', ch: '150h', yield: 'Altíssimo' },
+      { id: 'p7-neo',  period: 'P7', name: 'Neonatologia', ch: '30h', yield: 'Altíssimo' },
+      { id: 'p7-cped', period: 'P7', name: 'Cirurgia Pediátrica', ch: '30h', yield: 'Médio' },
+      { id: 'p7-dip',  period: 'P7', name: 'Doenças Infectoparasitárias (DIP)', ch: '90h', yield: 'Altíssimo' },
+      { id: 'p7-hem',  period: 'P7', name: 'Hematologia e Hemoterapia', ch: '75h', yield: 'Alto' },
+      { id: 'p7-urg',  period: 'P7', name: 'Atendimento Inicial às Urgências Clínicas', ch: '30h', yield: 'Altíssimo' },
+      { id: 'p7-img',  period: 'P7', name: 'Imaginologia Médica II', ch: '30h', yield: 'Baixo' },
+      { id: 'p7-gen',  period: 'P7', name: 'Iniciação à Genética Médica', ch: '30h', yield: 'Baixo' },
+      { id: 'p7-eti',  period: 'P7', name: 'Ética e Bioética na Prática Médica', ch: '30h', yield: 'Alto' },
+      { id: 'p7-tcc',  period: 'P7', name: 'Elaboração do Trabalho de Conclusão de Curso (TCC)', ch: '30h', yield: 'Médio (MBE)' },
+      // P8 (2027.2)
+      { id: 'p8-ucrg', period: 'P8', name: 'Urgências Cirúrgicas e Traumatológicas', ch: '45h', yield: 'Altíssimo' },
+      { id: 'p8-neu',  period: 'P8', name: 'Neurologia (SNC e SNP)', ch: '75h', yield: 'Alto' },
+      { id: 'p8-psi',  period: 'P8', name: 'Psiquiatria', ch: '60h', yield: 'Altíssimo' },
+      { id: 'p8-reu',  period: 'P8', name: 'Reumatologia', ch: '45h', yield: 'Médio' },
+      { id: 'p8-ger',  period: 'P8', name: 'Assistência à Saúde do Idoso (Geriatria)', ch: '60h', yield: 'Alto' },
+      { id: 'p8-ort',  period: 'P8', name: 'Ortopedia e Traumatologia', ch: '45h', yield: 'Médio' },
+      { id: 'p8-oft',  period: 'P8', name: 'Oftalmologia', ch: '45h', yield: 'Médio' },
+      { id: 'p8-orl',  period: 'P8', name: 'Otorrinolaringologia', ch: '45h', yield: 'Médio' },
+      { id: 'p8-mlg',  period: 'P8', name: 'Elementos de Medicina Legal', ch: '60h', yield: 'Alto' },
+      { id: 'p8-det',  period: 'P8', name: 'Dilemas Éticos na Medicina Moderna', ch: '30h', yield: 'Alto' }
+    ];
 
-    const INEP_STEPS = [
-      { title: 'Quadro Clínico', desc: 'Sintomas clássicos, sinais de alarme e diagnóstico diferencial principal.' },
-      { title: 'Exame Inicial', desc: 'Qual exame pedir primeiro no pronto-socorro ou UBS (e qual é o padrão-ouro).' },
-      { title: 'Conduta e Tratamento', desc: 'Terapia de 1ª linha no SUS, dose/via quando relevante e medidas iniciais.' },
-      { title: 'Internação / Encaminhamento', desc: 'Critérios claros de alta ambulatorial, internação em enfermaria ou UTI.' }
+    const STEPS_META = [
+      { key: 'pretest',    label: 'Pré-teste' },
+      { key: 'theory',     label: 'Teoria Enxuta' },
+      { key: 'questions',  label: 'Questões' },
+      { key: 'errorLog',   label: 'Caderno de Erros' },
+      { key: 'flashcards', label: 'Flashcards' }
     ];
 
     // =========================================================================
-    // 2. ESTADO DA APLICAÇÃO & PERSISTÊNCIA (localStorage)
+    // 2. ESTADO & PERSISTÊNCIA
     // =========================================================================
 
-    const STORAGE_KEY = 'enamed_2027_ufpb_v1';
+    const STORAGE_KEY = 'enamed_2027_cmd_36w_clean_v1';
 
-    function getDefaultState() {
+    function createDefaultState() {
       const weeks = {};
       WEEKS_DATA.forEach(w => {
-        weeks[w.id] = { teoria: false, questoes: false, acerto: '', nota: '' };
+        weeks[w.id] = {
+          steps: { pretest: false, theory: false, questions: false, errorLog: false, flashcards: false },
+          questionsCount: '',
+          accuracyPct: '',
+          notes: ''
+        };
       });
-      const subjects = {};
-      [...SUBJECTS_DATA.P7, ...SUBJECTS_DATA.P8].forEach(s => {
-        subjects[s.id] = 'pendente';
+
+      const mocks = {};
+      MOCKS_META.forEach(m => {
+        const areaScores = {};
+        OFFICIAL_AREAS.forEach(a => areaScores[a.id] = '');
+        mocks[m.id] = { date: '', score: '', areaScores, notes: '' };
       });
+
+      const ufpb = {};
+      UFPB_COURSES.forEach(c => { ufpb[c.id] = 'Pendente'; });
+
       return {
+        theme: 'light',
         activeTab: 'overview',
-        activeSemester: '2027.1',
-        currentWeek: 1,
-        selectedQuarter: 'Q1',
-        selectedArea: 'Todas',
-        searchQuery: '',
-        examWeekMode: false,
-        inepChecklist: [false, false, false, false],
+        examDate: '2027-09-12',
+        expandedWeek: null,
+        filters: { cycle: 'Todos', area: 'Todas', status: 'Todas', search: '' },
+        errorFilters: { area: 'Todas', comp: 'Todas' },
         weeks,
-        subjects
+        mocks,
+        errors: [],
+        ufpb
       };
     }
-
-    let state = loadState();
-    let expandedNotes = {}; // UI-only state for open notes
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getDefaultState();
+        if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
-        const def = getDefaultState();
+        const def = createDefaultState();
         return {
           ...def,
           ...parsed,
+          filters: { ...def.filters, ...(parsed.filters || {}) },
+          errorFilters: { ...def.errorFilters, ...(parsed.errorFilters || {}) },
           weeks: { ...def.weeks, ...(parsed.weeks || {}) },
-          subjects: { ...def.subjects, ...(parsed.subjects || {}) },
-          inepChecklist: Array.isArray(parsed.inepChecklist) ? parsed.inepChecklist : def.inepChecklist
+          mocks: { ...def.mocks, ...(parsed.mocks || {}) },
+          ufpb: { ...def.ufpb, ...(parsed.ufpb || {}) },
+          errors: Array.isArray(parsed.errors) ? parsed.errors : []
         };
       } catch (e) {
-        return getDefaultState();
+        return createDefaultState();
       }
     }
+
+    let state = loadState();
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        console.error('Erro ao salvar no localStorage:', e);
+        showToast('Erro ao salvar no navegador.');
       }
     }
 
     // =========================================================================
-    // 3. UTILITÁRIOS DE CÁLCULO
+    // 3. CRONÔMETRO 5H (SIMULADOS)
     // =========================================================================
 
-    function getStats() {
-      let totalTasks = WEEKS_DATA.length * 2; // teoria + questoes
-      let doneTasks = 0;
-      let completedWeeks = 0;
-      let scores = [];
+    const FIVE_HOURS_SEC = 5 * 3600;
+    let timerSeconds = FIVE_HOURS_SEC;
+    let timerInterval = null;
 
-      WEEKS_DATA.forEach(w => {
-        const ws = state.weeks[w.id] || { teoria: false, questoes: false, acerto: '' };
-        if (ws.teoria) doneTasks++;
-        if (ws.questoes) doneTasks++;
-        if (ws.teoria && ws.questoes) completedWeeks++;
-        if (ws.acerto !== '' && ws.acerto !== null && !isNaN(Number(ws.acerto))) {
-          scores.push(Number(ws.acerto));
+    function formatTimer(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          const disp = document.getElementById('timer-display');
+          if (disp) disp.textContent = formatTimer(timerSeconds);
+        } else {
+          pauseTimer();
+          showToast('Tempo esgotado! 5 horas de simulado concluídas.');
         }
-      });
-
-      const progressPct = Math.round((doneTasks / totalTasks) * 100);
-      const avgScore = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
-
-      return { progressPct, completedWeeks, avgScore, scoresCount: scores.length };
+      }, 1000);
+      renderMocks();
     }
 
-    function getMajorAreaProgress(majorAreaId) {
-      const areaWeeks = WEEKS_DATA.filter(w => w.majorArea === majorAreaId);
-      if (areaWeeks.length === 0) return { pct: 0, done: 0, total: 0 };
-      let tasksDone = 0;
-      areaWeeks.forEach(w => {
-        const ws = state.weeks[w.id];
-        if (ws?.teoria) tasksDone++;
-        if (ws?.questoes) tasksDone++;
-      });
-      const pct = Math.round((tasksDone / (areaWeeks.length * 2)) * 100);
-      const completed = areaWeeks.filter(w => state.weeks[w.id]?.teoria && state.weeks[w.id]?.questoes).length;
-      return { pct, done: completed, total: areaWeeks.length };
+    function pauseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      renderMocks();
     }
 
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
+    function resetTimer() {
+      pauseTimer();
+      timerSeconds = FIVE_HOURS_SEC;
+      renderMocks();
+    }
+
+    // =========================================================================
+    // 4. UTILITÁRIOS & CÁLCULOS
+    // =========================================================================
+
+    function esc(str) {
+      return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
     }
 
-    // =========================================================================
-    // 4. RENDERIZAÇÃO DAS ABAS
-    // =========================================================================
-
-    function renderAll() {
-      updateNavStyles();
-      renderOverview();
-      renderSchedule();
-      renderRoutine();
-      renderSubjects();
+    function getAreaObj(id) {
+      return OFFICIAL_AREAS.find(a => a.id === id) || { id, name: id, color: '#64748B', weight: 0 };
     }
 
-    function updateNavStyles() {
-      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-      const activeSection = document.getElementById(`tab-${state.activeTab}`);
-      if (activeSection) activeSection.classList.remove('hidden');
+    function getWeekStepCount(id) {
+      const ws = state.weeks[id];
+      if (!ws || !ws.steps) return 0;
+      return Object.values(ws.steps).filter(Boolean).length;
+    }
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.dataset.tab === state.activeTab;
-        if (isActive) {
-          btn.classList.add('bg-white', 'text-emerald-700', 'shadow-xs', 'border', 'border-slate-200/80');
-          btn.classList.remove('text-slate-600', 'hover:text-slate-900');
-        } else {
-          btn.classList.remove('bg-white', 'text-emerald-700', 'shadow-xs', 'border', 'border-slate-200/80');
-          btn.classList.add('text-slate-600', 'hover:text-slate-900');
+    function isWeekDone(id) {
+      return getWeekStepCount(id) === 5;
+    }
+
+    function getCurrentWeekObj() {
+      const firstPending = WEEKS_DATA.find(w => !isWeekDone(w.id));
+      return firstPending || WEEKS_DATA[WEEKS_DATA.length - 1];
+    }
+
+    function getGlobalMetrics() {
+      let stepsDone = 0;
+      let weeksDone = 0;
+      let totalQuestions = 0;
+      let accSum = 0;
+      let accCount = 0;
+
+      WEEKS_DATA.forEach(w => {
+        const ws = state.weeks[w.id];
+        const s = getWeekStepCount(w.id);
+        stepsDone += s;
+        if (s === 5) weeksDone++;
+        const q = Number(ws.questionsCount) || 0;
+        totalQuestions += q;
+        if (ws.accuracyPct !== '' && !isNaN(Number(ws.accuracyPct))) {
+          accSum += Number(ws.accuracyPct);
+          accCount++;
         }
       });
 
-      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-        const isActive = btn.dataset.tab === state.activeTab;
-        if (isActive) {
-          btn.classList.add('text-emerald-700', 'bg-emerald-50');
-          btn.classList.remove('text-slate-500');
-        } else {
-          btn.classList.remove('text-emerald-700', 'bg-emerald-50');
-          btn.classList.add('text-slate-500');
-        }
-      });
+      const mockScores = MOCKS_META
+        .map(m => state.mocks[m.id]?.score)
+        .filter(v => v !== '' && v !== null && !isNaN(Number(v)))
+        .map(Number);
+
+      return {
+        pct: Math.round((stepsDone / (36 * 5)) * 100),
+        weeksDone,
+        totalQuestions,
+        avgAcc: accCount > 0 ? Math.round(accSum / accCount) : null,
+        mockAvg: mockScores.length > 0 ? (mockScores.reduce((a, b) => a + b, 0) / mockScores.length).toFixed(1) : null,
+        mocksDone: mockScores.length
+      };
     }
 
-    // --- ABA 1: VISÃO GERAL ---
+    function getAreaProgress(areaId) {
+      const list = WEEKS_DATA.filter(w => w.areas.includes(areaId));
+      const done = list.filter(w => isWeekDone(w.id)).length;
+      const pct = list.length > 0 ? Math.round((done / list.length) * 100) : 0;
+      return { done, total: list.length, pct };
+    }
+
+    function updateCountdown() {
+      const input = document.getElementById('exam-date-input');
+      const badge = document.getElementById('countdown-badge');
+      if (input) input.value = state.examDate;
+      if (!badge) return;
+
+      const target = new Date(state.examDate + 'T13:30:00');
+      const now = new Date();
+      const diffMs = target - now;
+      if (isNaN(diffMs)) {
+        badge.textContent = 'Data inválida';
+        return;
+      }
+      const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      if (days < 0) {
+        badge.textContent = 'Prova realizada';
+      } else {
+        const weeks = Math.floor(days / 7);
+        badge.textContent = `${days} dias (${weeks} sem)`;
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        if (sun) sun.classList.remove('hidden');
+        if (moon) moon.classList.add('hidden');
+      } else {
+        html.classList.remove('dark');
+        if (sun) sun.classList.add('hidden');
+        if (moon) moon.classList.remove('hidden');
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('mobile-backdrop');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+      toggleMobileSidebar(false);
+      renderAll();
+    }
+
+    function updateExamDate(val) {
+      if (!val) return;
+      state.examDate = val;
+      saveState();
+      updateCountdown();
+      showToast('Data da prova atualizada.');
+    }
+
+    // =========================================================================
+    // 5. RENDERIZAÇÃO: ABA 1 — VISÃO GERAL
+    // =========================================================================
+
     function renderOverview() {
-      const container = document.getElementById('tab-overview');
-      const stats = getStats();
-      const curWeekObj = WEEKS_DATA.find(w => w.id === Number(state.currentWeek)) || WEEKS_DATA[0];
-      const curWeekState = state.weeks[curWeekObj.id];
+      const el = document.getElementById('tab-overview');
+      const m = getGlobalMetrics();
+      const cur = getCurrentWeekObj();
+      const curSteps = getWeekStepCount(cur.id);
+      const r = 34;
+      const circ = 2 * Math.PI * r;
+      const offset = circ - (m.pct / 100) * circ;
 
-      container.innerHTML = `
-        <!-- Header da Visão Geral -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl font-semibold text-slate-900 tracking-tight">Visão Geral de 2027</h2>
-            <p class="text-sm text-slate-500 mt-0.5">Constância sobre intensidade — revisão teórica enxuta, questões e base sólida.</p>
-          </div>
-          ${state.examWeekMode ? `
-            <button onclick="switchTab('routine')" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium self-start sm:self-auto">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Modo Semana de Prova ativo
-            </button>
-          ` : ''}
-        </div>
-
-        <!-- KPIs -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-            <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
-              <span>Progresso Anual</span>
-              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-            </div>
-            <div class="mt-2.5 flex items-baseline gap-2">
-              <span class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">${stats.progressPct}%</span>
-            </div>
-            <div class="mt-3 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-              <div class="bg-emerald-600 h-full rounded-full transition-all duration-300" style="width: ${stats.progressPct}%"></div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-            <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
-              <span>Semanas Concluídas</span>
-              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            </div>
-            <div class="mt-2.5 flex items-baseline gap-1.5">
-              <span class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">${stats.completedWeeks}</span>
-              <span class="text-sm text-slate-400 font-medium">/ 48</span>
-            </div>
-            <p class="mt-2 text-xs text-slate-500">Teoria + Questões fechadas</p>
-          </div>
-
-          <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
-            <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
-              <span>Média de Acertos</span>
-              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-            </div>
-            <div class="mt-2.5 flex items-baseline gap-1.5">
-              <span class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">${stats.avgScore !== null ? stats.avgScore + '%' : '—'}</span>
-            </div>
-            <p class="mt-2 text-xs text-slate-500">${stats.scoresCount > 0 ? `Baseado em ${stats.scoresCount} bloco(s)` : 'Registre seus acertos'}</p>
-          </div>
-
-          <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
-              <span>Semestre Atual</span>
-              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            </div>
-            <div class="mt-2 flex items-center justify-between gap-2">
-              <span class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">${state.activeSemester === '2027.1' ? '2027.1' : '2027.2'}</span>
-              <button onclick="toggleSemester()" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold hover:bg-emerald-100 transition-colors">
-                ${state.activeSemester === '2027.1' ? 'P7' : 'P8'}
-              </button>
-            </div>
-            <p class="mt-2 text-xs text-slate-500">Clique na tag para alternar</p>
-          </div>
-        </div>
-
-        <!-- Grid Principal: Semana Atual + Grandes Áreas ENAMED -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Card Semana Atual -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-              <div class="flex items-center gap-2.5">
-                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">Semana Atual</span>
-                <select onchange="setCurrentWeek(this.value)" class="text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500 cursor-pointer">
-                  ${WEEKS_DATA.map(w => `<option value="${w.id}" ${w.id === curWeekObj.id ? 'selected' : ''}>Semana ${w.id} (${w.q})</option>`).join('')}
-                </select>
+      el.innerHTML = `
+        <!-- Hero Card -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
+                <span>Janeiro a Setembro/2027</span>
+                <span>•</span>
+                <span>36 Semanas • 3 Simulados</span>
               </div>
-              <span class="text-xs font-medium px-2.5 py-1 rounded-full ${curWeekObj.priority === 'Alta' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
-                Prioridade ${curWeekObj.priority}
-              </span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                ENAMED 2027 — Command Center
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                Cronograma 100% semanal (sem dias fixos) estruturado na Portaria INEP nº 478/2025, conciliando revisão de P5/P6 com as disciplinas de P7 e P8 da UFPB. Encerra na Semana 36, antes da prova.
+              </p>
             </div>
 
-            <div>
-              <div class="text-xs font-medium text-emerald-700 uppercase tracking-wider mb-1.5">
-                ${curWeekObj.area}${curWeekObj.sub ? ' • ' + curWeekObj.sub : ''}
+            <!-- SVG Ring -->
+            <div class="flex items-center gap-4 bg-slate-50 dark:bg-navy-850 px-5 py-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-800 flex-shrink-0">
+              <div class="relative w-20 h-20 flex items-center justify-center">
+                <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="${r}" fill="none" stroke="currentColor" stroke-width="7" class="text-slate-200 dark:text-slate-800" />
+                  <circle cx="40" cy="40" r="${r}" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" />
+                </svg>
+                <span class="absolute font-mono text-base font-bold text-slate-900 dark:text-white">${m.pct}%</span>
               </div>
-              <h3 class="text-lg sm:text-xl font-semibold text-slate-900 leading-snug">
-                ${curWeekObj.topic}
-              </h3>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="flex items-start gap-3 p-3.5 rounded-xl border ${curWeekState.teoria ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'} cursor-pointer transition-colors">
-                <input type="checkbox" class="custom-check mt-0.5" ${curWeekState.teoria ? 'checked' : ''} onchange="toggleWeekField(${curWeekObj.id}, 'teoria', this.checked)" />
-                <div>
-                  <div class="text-sm font-medium text-slate-900">Teoria Enxuta (Quarta)</div>
-                  <div class="text-xs text-slate-500 mt-0.5">Resumo + conduta estilo INEP</div>
-                </div>
-              </label>
-
-              <label class="flex items-start gap-3 p-3.5 rounded-xl border ${curWeekState.questoes ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'} cursor-pointer transition-colors">
-                <input type="checkbox" class="custom-check mt-0.5" ${curWeekState.questoes ? 'checked' : ''} onchange="toggleWeekField(${curWeekObj.id}, 'questoes', this.checked)" />
-                <div>
-                  <div class="text-sm font-medium text-slate-900">Questões + Erros (Sexta)</div>
-                  <div class="text-xs text-slate-500 mt-0.5">10 a 15 questões do tema</div>
-                </div>
-              </label>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-medium text-slate-600">Taxa de acerto:</span>
-                <div class="relative w-20">
-                  <input type="number" min="0" max="100" placeholder="—" value="${curWeekState.acerto}" onchange="updateWeekScore(${curWeekObj.id}, this.value)" class="w-full pl-2.5 pr-6 py-1 text-sm font-medium text-slate-900 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500 focus:bg-white" />
-                  <span class="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-400">%</span>
-                </div>
-              </div>
-              <button onclick="goToWeekInSchedule('${curWeekObj.q}')" class="text-xs font-medium text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1">
-                Abrir no cronograma completo
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Progresso por Grande Área ENAMED -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between">
               <div>
-                <h3 class="text-base font-semibold text-slate-900">Grandes Áreas ENAMED</h3>
-                <p class="text-xs text-slate-500 mt-0.5">Peso aproximado na prova e avanço nas revisões</p>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">Progresso Total</div>
+                <div class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-0.5">${m.weeksDone}/36 semanas</div>
+                <div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">3 Ciclos de 12 sem</div>
               </div>
             </div>
+          </div>
 
-            <div class="space-y-4 pt-1">
-              ${MAJOR_AREAS.map(area => {
-                const prog = getMajorAreaProgress(area.id);
+          <!-- KPI Tiles -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Semanas Concluídas</div>
+              <div class="mt-1 font-mono text-2xl font-bold text-slate-900 dark:text-white">${m.weeksDone}<span class="text-sm text-slate-400">/36</span></div>
+              <div class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">5/5 etapas marcadas</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Questões Resolvidas</div>
+              <div class="mt-1 font-mono text-2xl font-bold text-slate-900 dark:text-white">${m.totalQuestions.toLocaleString('pt-BR')}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Prática ativa acumulada</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Média de Acertos</div>
+              <div class="mt-1 font-mono text-2xl font-bold ${m.avgAcc !== null && m.avgAcc >= 60 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}">${m.avgAcc !== null ? m.avgAcc + '%' : '—'}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Meta operacional: ≥ 70%</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Média Simulados</div>
+              <div class="mt-1 font-mono text-2xl font-bold ${m.mockAvg !== null && Number(m.mockAvg) >= 60 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${m.mockAvg !== null ? m.mockAvg : '—'}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Corte: 60,0 pts (${m.mocksDone}/3)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Current Week + 7 Official Areas -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Current Week Card -->
+          <div class="lg:col-span-7 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">
+                  Foco Atual • Semana ${cur.id} (${cur.cycle})
+                </span>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">${curSteps}/5 etapas</span>
+              </div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">${esc(cur.title)}</h2>
+              <div class="flex flex-wrap gap-1.5">
+                ${cur.areas.map(a => {
+                  const obj = getAreaObj(a);
+                  return `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700">${obj.name}</span>`;
+                }).join('')}
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2">
+                ${STEPS_META.map(st => {
+                  const checked = state.weeks[cur.id].steps[st.key];
+                  return `
+                    <button onclick="toggleWeekStep(${cur.id}, '${st.key}')" class="px-2.5 py-2 rounded-xl border text-xs font-semibold transition-all text-left flex items-center gap-1.5 ${checked ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300' : 'bg-slate-50 dark:bg-navy-850 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'}">
+                      <span class="w-3.5 h-3.5 rounded flex items-center justify-center flex-shrink-0 ${checked ? 'bg-emerald-500 text-white' : 'border border-slate-300 dark:border-slate-600'}">${checked ? '✓' : ''}</span>
+                      <span class="truncate">${st.label}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-xs text-slate-500 dark:text-slate-400">Organização livre ao longo da semana</span>
+              <button onclick="openWeekInSchedule(${cur.id})" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+                Abrir detalhes da semana →
+              </button>
+            </div>
+          </div>
+
+          <!-- 7 Official Areas -->
+          <div class="lg:col-span-5 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">7 Áreas Oficiais (Portaria 478/2025)</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                Metas operacionais de estudo baseadas nas provas de 2025/2026 — o INEP não fixa cotas percentuais oficiais por área.
+              </p>
+            </div>
+            <div class="space-y-3">
+              ${OFFICIAL_AREAS.map(a => {
+                const st = getAreaProgress(a.id);
                 return `
-                  <div class="space-y-1.5">
+                  <div class="space-y-1">
                     <div class="flex items-center justify-between text-xs">
-                      <span class="font-medium text-slate-800">${area.name} <span class="text-slate-400 font-normal">(${area.weight}%)</span></span>
-                      <span class="font-semibold text-emerald-700">${prog.pct}% <span class="text-slate-400 font-normal">(${prog.done}/${prog.total})</span></span>
+                      <span class="font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background:${a.color}"></span>
+                        ${a.name} <span class="font-mono text-[11px] text-slate-400">(${a.weight}%)</span>
+                      </span>
+                      <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">${st.done}/${st.total} (${st.pct}%)</span>
                     </div>
-                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                      <div class="bg-emerald-600 h-full rounded-full transition-all duration-300" style="width: ${prog.pct}%"></div>
+                    <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div class="h-full rounded-full transition-all duration-300" style="width:${st.pct}%; background:${a.color}"></div>
                     </div>
                   </div>
                 `;
@@ -664,128 +741,140 @@
       `;
     }
 
-    // --- ABA 2: CRONOGRAMA ANUAL (48 SEMANAS) ---
+    // =========================================================================
+    // 6. RENDERIZAÇÃO: ABA 2 — CRONOGRAMA (36 SEMANAS)
+    // =========================================================================
+
     function renderSchedule() {
-      const container = document.getElementById('tab-schedule');
-      const quarters = [
-        { id: 'Q1', label: 'Q1', sub: 'Jan–Mar • P7' },
-        { id: 'Q2', label: 'Q2', sub: 'Abr–Jun • P7' },
-        { id: 'Q3', label: 'Q3', sub: 'Jul–Set • P8' },
-        { id: 'Q4', label: 'Q4', sub: 'Out–Dez • P8' },
-        { id: 'Todos', label: 'Todos', sub: '48 Semanas' }
-      ];
-      const areas = ['Todas', 'Obstetrícia', 'Ginecologia', 'Clínica Médica', 'Cirurgia', 'Pediatria', 'Preventiva/Saúde Mental', 'Simulado'];
+      const el = document.getElementById('tab-schedule');
+      const f = state.filters;
 
       const filtered = WEEKS_DATA.filter(w => {
-        const matchQ = state.selectedQuarter === 'Todos' || w.q === state.selectedQuarter;
-        const matchA = state.selectedArea === 'Todas' || w.area === state.selectedArea;
-        const q = (state.searchQuery || '').toLowerCase().trim();
-        const matchS = !q || w.topic.toLowerCase().includes(q) || w.area.toLowerCase().includes(q) || (w.sub && w.sub.toLowerCase().includes(q)) || `semana ${w.id}`.includes(q);
-        return matchQ && matchA && matchS;
+        const done = isWeekDone(w.id);
+        if (f.cycle !== 'Todos' && w.cycle !== f.cycle) return false;
+        if (f.area !== 'Todas' && !w.areas.includes(f.area)) return false;
+        if (f.status === 'Pendentes' && done) return false;
+        if (f.status === 'Concluídas' && !done) return false;
+        if (f.status === 'Só Simulados' && !w.isMock) return false;
+        const q = (f.search || '').toLowerCase().trim();
+        if (q) {
+          const hay = `semana ${w.id} ${w.cycle} ${w.title} ${w.areas.map(a => getAreaObj(a).name).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
 
-      container.innerHTML = `
+      el.innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-xl font-semibold text-slate-900 tracking-tight">Cronograma Anual (48 Semanas)</h2>
-            <p class="text-sm text-slate-500 mt-0.5">Quarta-feira: Teoria Enxuta • Sexta-feira: 10 a 15 Questões + Erros.</p>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Cronograma Semanal (36 Semanas)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Janeiro a Início de Setembro/2027 • 3 Ciclos de 12 semanas • Clique em qualquer semana para registrar etapas, questões e notas.</p>
           </div>
-          <div class="text-xs font-medium text-slate-500 bg-white border border-slate-200 px-3 py-1.5 rounded-lg self-start sm:self-auto">
-            Exibindo <span class="text-slate-900 font-semibold">${filtered.length}</span> de 48 semanas
-          </div>
+          <span class="font-mono text-xs px-3 py-1.5 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 self-start">
+            ${filtered.length}/36 semanas
+          </span>
         </div>
 
-        <!-- Seletor de Trimestre -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          ${quarters.map(q => {
-            const active = state.selectedQuarter === q.id;
-            return `
-              <button onclick="setQuarter('${q.id}')" class="px-3 py-2.5 rounded-xl border text-left transition-all ${active ? 'bg-emerald-50 border-emerald-300 text-emerald-900 shadow-2xs' : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'}">
-                <div class="text-sm font-semibold ${active ? 'text-emerald-700' : 'text-slate-900'}">${q.label}</div>
-                <div class="text-[11px] ${active ? 'text-emerald-600/90' : 'text-slate-400'}">${q.sub}</div>
+        <!-- Filters -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 space-y-3 shadow-sm">
+          <div class="flex flex-wrap gap-1.5">
+            ${[
+              { id: 'Todos', label: 'Todos (36)' },
+              { id: 'C1', label: 'Ciclo 1 (Sem 1–12)' },
+              { id: 'C2', label: 'Ciclo 2 (Sem 13–24)' },
+              { id: 'C3', label: 'Ciclo 3 (Sem 25–36)' }
+            ].map(c => `
+              <button onclick="setFilter('cycle', '${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${f.cycle === c.id ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                ${c.label}
               </button>
-            `;
-          }).join('')}
-        </div>
-
-        <!-- Filtros e Busca -->
-        <div class="flex flex-col sm:flex-row gap-3">
-          <div class="relative flex-1">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="schedule-search-input" value="${escapeHtml(state.searchQuery)}" oninput="setSearchQuery(this.value)" placeholder="Buscar tema, doença ou semana..." class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 transition-colors" />
+            `).join('')}
           </div>
-          <select onchange="setAreaFilter(this.value)" class="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl text-slate-700 focus:outline-none focus:border-emerald-500 cursor-pointer">
-            ${areas.map(a => `<option value="${a}" ${state.selectedArea === a ? 'selected' : ''}>Área: ${a}</option>`).join('')}
-          </select>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input type="text" value="${esc(f.search)}" oninput="setFilter('search', this.value)" placeholder="Buscar tema, doença, semana..." class="sm:col-span-6 px-3.5 py-2 text-xs bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500" />
+            <select onchange="setFilter('area', this.value)" class="sm:col-span-3 px-3 py-2 text-xs bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500">
+              <option value="Todas">Área: Todas (7)</option>
+              ${OFFICIAL_AREAS.map(a => `<option value="${a.id}" ${f.area === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
+            </select>
+            <select onchange="setFilter('status', this.value)" class="sm:col-span-3 px-3 py-2 text-xs bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500">
+              ${['Todas', 'Pendentes', 'Concluídas', 'Só Simulados'].map(s => `<option value="${s}" ${f.status === s ? 'selected' : ''}>Status: ${s}</option>`).join('')}
+            </select>
+          </div>
         </div>
 
-        <!-- Lista de Semanas -->
-        <div class="space-y-2.5">
+        <!-- Weeks List -->
+        <div class="space-y-3">
           ${filtered.length === 0 ? `
-            <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
-              <p class="text-sm font-medium text-slate-700">Nenhuma semana encontrada com esses filtros.</p>
-              <button onclick="clearScheduleFilters()" class="mt-3 px-3.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-medium hover:bg-emerald-100">Limpar filtros</button>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-xs text-slate-500">
+              Nenhuma semana encontrada para os filtros aplicados.
             </div>
           ` : filtered.map(w => {
-            const ws = state.weeks[w.id] || { teoria: false, questoes: false, acerto: '', nota: '' };
-            const isComplete = ws.teoria && ws.questoes;
-            const isNoteOpen = !!expandedNotes[w.id];
-            const hasNote = ws.nota && ws.nota.trim().length > 0;
-
+            const ws = state.weeks[w.id];
+            const stepsCount = getWeekStepCount(w.id);
+            const done = stepsCount === 5;
+            const expanded = state.expandedWeek === w.id;
             return `
-              <div class="bg-white rounded-xl border ${isComplete ? 'border-emerald-200 bg-emerald-50/15' : 'border-slate-200'} p-4 transition-all hover:border-slate-300">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-                  <!-- Info da Semana -->
-                  <div class="flex items-start gap-3.5 min-w-0 flex-1">
-                    <div class="w-10 h-10 rounded-lg ${isComplete ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'} flex flex-col items-center justify-center flex-shrink-0 font-semibold">
-                      <span class="text-[10px] uppercase leading-none opacity-80">Sem</span>
-                      <span class="text-sm leading-tight">${w.id}</span>
+              <div class="bg-white dark:bg-navy-900 rounded-2xl border ${w.isMock ? 'border-amber-300 dark:border-amber-700/80' : done ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200/80 dark:border-slate-800'} shadow-sm overflow-hidden transition-all">
+                <div onclick="toggleExpandWeek(${w.id})" class="p-4 sm:p-5 cursor-pointer hover:bg-slate-50/70 dark:hover:bg-navy-850/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="space-y-1.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md ${done ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">Sem ${w.id}</span>
+                      <span class="font-mono text-[11px] font-semibold text-slate-400">${w.cycle}</span>
+                      ${w.isMock ? `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400">SIMULADO ${w.mockId}</span>` : ''}
+                      ${w.isFinal ? `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-600 text-white">SEMANA DA PROVA</span>` : ''}
+                      ${w.areas.map(a => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${a}</span>`).join('')}
                     </div>
-                    <div class="min-w-0 flex-1">
-                      <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                        <span class="text-xs font-semibold text-emerald-700">${w.area}${w.sub ? ' • ' + w.sub : ''}</span>
-                        <span class="text-slate-300">•</span>
-                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${w.priority === 'Alta' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
-                          ${w.priority}
-                        </span>
-                        <span class="text-[11px] text-slate-400 font-medium">${w.q}</span>
-                      </div>
-                      <h4 class="text-sm font-medium text-slate-900 leading-snug ${isComplete ? 'text-slate-700' : ''}">
-                        ${w.topic}
-                      </h4>
-                    </div>
+                    <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${esc(w.title)}</h3>
                   </div>
 
-                  <!-- Controles -->
-                  <div class="flex flex-wrap items-center gap-3 lg:gap-4 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100 flex-shrink-0">
-                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-                      <input type="checkbox" class="custom-check" ${ws.teoria ? 'checked' : ''} onchange="toggleWeekField(${w.id}, 'teoria', this.checked)" />
-                      <span class="text-xs font-medium text-slate-700">Teoria <span class="text-slate-400 hidden sm:inline">(Qua)</span></span>
-                    </label>
-
-                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-                      <input type="checkbox" class="custom-check" ${ws.questoes ? 'checked' : ''} onchange="toggleWeekField(${w.id}, 'questoes', this.checked)" />
-                      <span class="text-xs font-medium text-slate-700">Questões <span class="text-slate-400 hidden sm:inline">(Sex)</span></span>
-                    </label>
-
-                    <div class="flex items-center gap-1.5 ml-auto lg:ml-0">
-                      <div class="relative w-16" title="Taxa de acerto nas questões (%)">
-                        <input type="number" min="0" max="100" placeholder="—" value="${ws.acerto}" onchange="updateWeekScore(${w.id}, this.value)" class="w-full pl-2 pr-5 py-1 text-xs font-medium text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500 focus:bg-white text-center" />
-                        <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-400">%</span>
-                      </div>
-
-                      <button onclick="toggleNote(${w.id})" title="Anotações e erros recorrentes" class="p-1.5 rounded-lg border transition-colors ${hasNote || isNoteOpen ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700'}">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                      </button>
+                  <div class="flex items-center gap-3 flex-shrink-0">
+                    <div class="text-right">
+                      <div class="font-mono text-xs font-bold ${done ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-300'}">${stepsCount}/5</div>
+                      <div class="text-[10px] text-slate-400">${ws.questionsCount ? ws.questionsCount + ' q' : '0 q'}${ws.accuracyPct !== '' ? ' • ' + ws.accuracyPct + '%' : ''}</div>
                     </div>
+                    <svg class="w-4 h-4 text-slate-400 transition-transform ${expanded ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                   </div>
                 </div>
 
-                <!-- Nota expansível -->
-                ${isNoteOpen ? `
-                  <div class="mt-3 pt-3 border-t border-slate-100">
-                    <label class="block text-[11px] font-medium text-slate-500 mb-1.5">Notas rápidas, erros recorrentes ou pontos de conduta/SUS:</label>
-                    <textarea rows="2" onchange="updateWeekNote(${w.id}, this.value)" placeholder="Ex: Lembrar critério de gravidade na pré-eclâmpsia e dose de ataque de MgSO4..." class="w-full text-xs text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:border-emerald-500 focus:bg-white resize-y">${escapeHtml(ws.nota)}</textarea>
+                ${expanded ? `
+                  <div class="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-navy-850/40 space-y-4">
+                    <!-- 5-Step Checklist -->
+                    <div>
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Protocolo Ativo da Semana</div>
+                      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        ${STEPS_META.map(st => {
+                          const checked = ws.steps[st.key];
+                          return `
+                            <button onclick="toggleWeekStep(${w.id}, '${st.key}')" class="px-3 py-2 rounded-xl border text-xs font-semibold transition-all flex items-center gap-2 ${checked ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300' : 'bg-white dark:bg-navy-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
+                              <span class="w-4 h-4 rounded flex items-center justify-center flex-shrink-0 text-[10px] ${checked ? 'bg-emerald-500 text-white' : 'border border-slate-300 dark:border-slate-600'}">${checked ? '✓' : ''}</span>
+                              <span class="truncate">${st.label}</span>
+                            </button>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+
+                    <!-- Metrics & Notes -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                      <div class="sm:col-span-3">
+                        <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Questões resolvidas</label>
+                        <input type="number" min="0" value="${esc(ws.questionsCount)}" onchange="updateWeekField(${w.id}, 'questionsCount', this.value)" placeholder="Ex: 50" class="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500" />
+                      </div>
+                      <div class="sm:col-span-3">
+                        <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">% de Acertos</label>
+                        <input type="number" min="0" max="100" value="${esc(ws.accuracyPct)}" onchange="updateWeekField(${w.id}, 'accuracyPct', this.value)" placeholder="Ex: 78" class="w-full px-3 py-2 text-xs font-mono bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500" />
+                      </div>
+                      <div class="sm:col-span-6">
+                        <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Notas / Pontos de atenção</label>
+                        <input type="text" value="${esc(ws.notes)}" onchange="updateWeekField(${w.id}, 'notes', this.value)" placeholder="Anotações rápidas da semana..." class="w-full px-3 py-2 text-xs bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500" />
+                      </div>
+                    </div>
+
+                    <!-- Matrix Metadata -->
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200/60 dark:border-slate-800">
+                      <span><strong class="text-slate-700 dark:text-slate-300">Competências:</strong> ${w.competencias.join(', ')}</span>
+                      <span><strong class="text-slate-700 dark:text-slate-300">Cenários SUS:</strong> ${w.cenarios_sus.join(', ')}</span>
+                      <span><strong class="text-slate-700 dark:text-slate-300">Domínios Art. 8º:</strong> ${w.dominios_art8.join(', ')}</span>
+                    </div>
                   </div>
                 ` : ''}
               </div>
@@ -795,152 +884,343 @@
       `;
     }
 
-    // --- ABA 3: SEMANA PADRÃO ---
-    function renderRoutine() {
-      const container = document.getElementById('tab-routine');
-      const examMode = state.examWeekMode;
+    // =========================================================================
+    // 7. RENDERIZAÇÃO: ABA 3 — SIMULADOS (3 PROVAS • 5H)
+    // =========================================================================
 
-      const days = [
-        { day: 'Segunda', type: 'new', title: 'Matéria Nova (P7/P8)', duration: '1h a 1h30', desc: 'Teoria da semana da UFPB + anotações e flashcards.', anki: '15–20 min Anki' },
-        { day: 'Terça', type: 'new', title: 'Matéria Nova (P7/P8)', duration: '1h a 1h30', desc: 'Teoria da semana da UFPB + anotações e flashcards.', anki: '15–20 min Anki' },
-        { day: 'Quarta', type: 'rev', title: examMode ? 'Pausado (Foco Prova UFPB)' : 'Revisão P5/P6 — Teoria Enxuta', duration: examMode ? 'Livre p/ prova' : '1h a 1h30', desc: examMode ? 'Revisão do cronograma pausada sem culpa nesta semana.' : 'Quadro clínico, exame inicial, conduta e critério de internação.', anki: '15–20 min Anki (Mínimo Viável)' },
-        { day: 'Quinta', type: 'new', title: 'Matéria Nova (P7/P8)', duration: '1h a 1h30', desc: 'Teoria da semana + fixação para as provas da faculdade.', anki: '15–20 min Anki' },
-        { day: 'Sexta', type: 'rev', title: examMode ? 'Pausado (Foco Prova UFPB)' : 'Revisão P5/P6 — Questões', duration: examMode ? 'Livre p/ prova' : '1h', desc: examMode ? 'Revisão do cronograma pausada sem culpa nesta semana.' : '10 a 15 questões do tema de quarta + caderno de erros.', anki: '15–20 min Anki (Mínimo Viável)' },
-        { day: 'Sábado', type: 'opt', title: 'Turno Leve Opcional', duration: '1h30 ou Off', desc: 'Fechar pendências da faculdade ou descanso merecido.', anki: 'Opcional' },
-        { day: 'Domingo', type: 'off', title: 'Descanso Total', duration: 'Off', desc: 'Zero estudo médico. Recarregar energia para a semana.', anki: '—' }
-      ];
+    function renderMocks() {
+      const el = document.getElementById('tab-mocks');
 
-      container.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      // SVG Chart Data
+      const points = MOCKS_META.map((m, idx) => {
+        const val = state.mocks[m.id]?.score;
+        const num = (val !== '' && !isNaN(Number(val))) ? Math.max(0, Math.min(100, Number(val))) : null;
+        return { label: `Sim ${m.id}`, x: 80 + idx * 170, score: num, y: num !== null ? 180 - (num / 100) * 150 : null };
+      });
+      const validPts = points.filter(p => p.y !== null);
+      const polyPoints = validPts.map(p => `${p.x},${p.y}`).join(' ');
+      const cutoffY = 180 - (60 / 100) * 150; // 90
+
+      el.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h2 class="text-xl font-semibold text-slate-900 tracking-tight">Semana Padrão (1h30 a 2h/dia)</h2>
-            <p class="text-sm text-slate-500 mt-0.5">Estrutura fora da sala de aula para equilibrar UFPB, revisão ENAMED, treino e inglês.</p>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Simulados Completos (3 Provas • 5h)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Provas oficiais de 100 questões nas Semanas 12, 24 e 35. Linha de proficiência: 60,0 pontos.</p>
           </div>
 
-          <!-- Toggle Modo Semana de Prova -->
-          <button onclick="toggleExamWeekMode()" class="flex items-center gap-3 px-4 py-2.5 rounded-xl border transition-all self-start sm:self-auto ${examMode ? 'bg-emerald-600 border-emerald-600 text-white shadow-xs' : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-300'}">
-            <div class="w-9 h-5 rounded-full relative transition-colors ${examMode ? 'bg-emerald-400/50' : 'bg-slate-200'}">
-              <span class="absolute top-0.5 w-4 h-4 rounded-full bg-white shadow-xs transition-all ${examMode ? 'left-4.5' : 'left-0.5'}" style="left: ${examMode ? '18px' : '2px'}"></span>
+          <!-- 5h Real Timer -->
+          <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 flex items-center gap-4 shadow-sm self-start lg:self-auto">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Cronômetro 5h</div>
+              <div id="timer-display" class="font-mono text-xl font-bold text-slate-900 dark:text-white">${formatTimer(timerSeconds)}</div>
             </div>
-            <span class="text-xs font-semibold">Modo Semana de Prova (UFPB)</span>
-          </button>
+            <div class="flex items-center gap-1.5">
+              ${timerInterval
+                ? `<button onclick="pauseTimer()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Pausar</button>`
+                : `<button onclick="startTimer()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Iniciar</button>`
+              }
+              <button onclick="resetTimer()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">Reset</button>
+            </div>
+          </div>
         </div>
 
-        ${examMode ? `
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-start gap-3">
-            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <div class="text-xs text-emerald-900 leading-relaxed">
-              <strong class="font-semibold">Modo Emergência / Semana de Prova ativado:</strong> Quarta e Sexta (revisão P5/P6) ficam pausadas para você direcionar 100% da energia às provas da UFPB. Mantenha apenas o hábito mínimo viável de <strong>15–20 min/dia de Anki</strong> para não acumular revisões.
-            </div>
+        <!-- SVG Evolution Chart -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Evolução de Desempenho (/100)</h3>
+            <span class="font-mono text-[11px] text-rose-500 font-semibold">--- Corte Proficiente: 60,0 pts</span>
           </div>
-        ` : ''}
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 500 210" class="w-full max-w-2xl h-48 mx-auto">
+              <!-- Grid lines -->
+              <line x1="40" y1="30" x2="460" y2="30" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1" />
+              <line x1="40" y1="105" x2="460" y2="105" stroke="currentColor" class="text-slate-200 dark:text-slate-800" stroke-width="1" />
+              <line x1="40" y1="180" x2="460" y2="180" stroke="currentColor" class="text-slate-300 dark:text-slate-700" stroke-width="1.5" />
+              <!-- Cutoff 60.0 -->
+              <line x1="40" y1="${cutoffY}" x2="460" y2="${cutoffY}" stroke="#F43F5E" stroke-width="1.5" stroke-dasharray="5,4" />
+              <text x="12" y="34" class="fill-slate-400 font-mono text-[10px]">100</text>
+              <text x="16" y="${cutoffY + 3}" class="fill-rose-500 font-mono text-[10px] font-bold">60</text>
+              <text x="24" y="184" class="fill-slate-400 font-mono text-[10px]">0</text>
 
-        <!-- Grade Segunda a Domingo -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          ${days.map(d => {
-            const isPaused = examMode && d.type === 'rev';
-            const isRev = !examMode && d.type === 'rev';
-            const isOff = d.type === 'off';
+              ${validPts.length > 1 ? `<polyline fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}" />` : ''}
 
-            let cardClasses = 'bg-white border-slate-200';
-            if (isRev) cardClasses = 'bg-emerald-50/40 border-emerald-200';
-            if (isPaused) cardClasses = 'bg-slate-50 border-dashed border-slate-300 opacity-85';
-            if (isOff) cardClasses = 'bg-slate-50/60 border-slate-200';
+              ${points.map(p => `
+                <text x="${p.x}" y="200" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 font-mono text-[11px] font-semibold">${p.label}</text>
+                ${p.y !== null ? `
+                  <circle cx="${p.x}" cy="${p.y}" r="6" fill="#10B981" stroke="#ffffff" stroke-width="2" />
+                  <text x="${p.x}" y="${p.y - 11}" text-anchor="middle" class="fill-emerald-600 dark:fill-emerald-400 font-mono text-[11px] font-bold">${p.score}</text>
+                ` : `
+                  <circle cx="${p.x}" cy="180" r="4" class="fill-slate-300 dark:fill-slate-700" />
+                `}
+              `).join('')}
+            </svg>
+          </div>
+        </div>
 
+        <!-- 3 Mock Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          ${MOCKS_META.map(m => {
+            const ms = state.mocks[m.id];
             return `
-              <div class="rounded-xl border ${cardClasses} p-4 flex flex-col justify-between space-y-3">
+              <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm space-y-4">
                 <div>
-                  <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-bold uppercase tracking-wider ${isRev ? 'text-emerald-700' : 'text-slate-500'}">${d.day}</span>
-                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md ${isRev ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${d.duration}</span>
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">SEMANA ${m.weekId}</span>
+                    <span class="text-[11px] font-medium text-slate-400">${m.ref}</span>
                   </div>
-                  <h4 class="text-sm font-semibold text-slate-900">${d.title}</h4>
-                  <p class="text-xs text-slate-500 mt-1 leading-relaxed">${d.desc}</p>
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">${m.title}</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">${m.subtitle}</p>
                 </div>
-                <div class="pt-2.5 border-t border-slate-100 flex items-center gap-1.5 text-[11px] font-medium ${d.type === 'off' ? 'text-slate-400' : 'text-emerald-700'}">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                  ${d.anki}
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Nota (/100)</label>
+                    <input type="number" min="0" max="100" step="0.1" value="${esc(ms.score)}" onchange="updateMockField(${m.id}, 'score', this.value)" placeholder="Ex: 74.5" class="w-full px-3 py-2 text-sm font-mono font-bold bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Data</label>
+                    <input type="date" value="${esc(ms.date)}" onchange="updateMockField(${m.id}, 'date', this.value)" class="w-full px-2.5 py-2 text-xs font-mono bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500" />
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Acertos por Área Oficial</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    ${OFFICIAL_AREAS.map(a => `
+                      <div class="flex items-center justify-between gap-1.5 bg-slate-50 dark:bg-navy-850 px-2.5 py-1.5 rounded-lg border border-slate-200/60 dark:border-slate-800">
+                        <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">${a.id}</span>
+                        <input type="number" min="0" max="40" value="${esc(ms.areaScores[a.id])}" onchange="updateMockArea(${m.id}, '${a.id}', this.value)" placeholder="-" class="w-12 text-right font-mono text-xs bg-transparent focus:outline-none text-slate-900 dark:text-white" />
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Análise pós-simulado</label>
+                  <textarea rows="2" onchange="updateMockField(${m.id}, 'notes', this.value)" placeholder="Tempo, fadiga, áreas críticas..." class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500">${esc(ms.notes)}</textarea>
                 </div>
               </div>
             `;
           }).join('')}
         </div>
+      `;
+    }
 
-        <!-- Checklist Método INEP -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-base font-semibold text-slate-900">Checklist do Método INEP (Para cada tema revisado)</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Ao revisar teoria na Quarta-feira, garanta que você fechou os 4 pilares cobrados na prova.</p>
-            </div>
-            <button onclick="resetInepChecklist()" class="text-xs font-medium text-slate-500 hover:text-emerald-700 px-2.5 py-1 rounded-lg hover:bg-emerald-50 transition-colors">
-              Limpar checklist
-            </button>
+    // =========================================================================
+    // 8. RENDERIZAÇÃO: ABA 4 — AUDITORIA DA MATRIZ
+    // =========================================================================
+
+    function renderAudit() {
+      const el = document.getElementById('tab-audit');
+
+      const compCounts = COMPETENCIES.map(c => ({
+        ...c,
+        count: WEEKS_DATA.filter(w => w.competencias.includes(c.id)).length
+      }));
+      const susCounts = SUS_SCENARIOS.map(s => ({
+        name: s,
+        count: WEEKS_DATA.filter(w => w.cenarios_sus.includes(s)).length
+      }));
+      const domCounts = ART8_DOMAINS.map(d => ({
+        ...d,
+        count: WEEKS_DATA.filter(w => w.dominios_art8.includes(d.id)).length
+      }));
+
+      const zeroGaps = [...compCounts, ...susCounts, ...domCounts].filter(x => x.count === 0).length;
+
+      el.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Auditoria da Matriz Oficial (INEP)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Contagem automática sobre todas as 36 semanas: 12 Competências Teóricas, 6 Cenários SUS e 21 Domínios do Art. 8º.</p>
           </div>
+          <div class="px-3.5 py-2 rounded-xl font-mono text-xs font-bold ${zeroGaps === 0 ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 text-rose-600 border border-rose-200'}">
+            ${zeroGaps === 0 ? '✓ 100% Coberto (0 lacunas)' : `⚠ ${zeroGaps} itens com cobertura zero`}
+          </div>
+        </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            ${INEP_STEPS.map((step, idx) => {
-              const checked = !!state.inepChecklist[idx];
-              return `
-                <label class="flex items-start gap-3 p-3.5 rounded-xl border ${checked ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50/50 border-slate-200 hover:border-slate-300'} cursor-pointer transition-colors">
-                  <input type="checkbox" class="custom-check mt-0.5" ${checked ? 'checked' : ''} onchange="toggleInepStep(${idx}, this.checked)" />
-                  <div>
-                    <div class="text-sm font-semibold text-slate-900">${idx + 1}. ${step.title}</div>
-                    <div class="text-xs text-slate-500 mt-0.5 leading-relaxed">${step.desc}</div>
-                  </div>
-                </label>
-              `;
-            }).join('')}
+        <!-- 6 SUS Scenarios -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">6 Cenários de Prática do SUS (Art. 7º)</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            ${susCounts.map(s => `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-850 border ${s.count === 0 ? 'border-rose-300' : 'border-slate-200/70 dark:border-slate-800'} text-center">
+                <div class="text-xs font-bold text-slate-800 dark:text-slate-200">${s.name}</div>
+                <div class="font-mono text-lg font-extrabold mt-1 ${s.count === 0 ? 'text-rose-500' : 'text-emerald-600 dark:text-emerald-400'}">${s.count}</div>
+                <div class="text-[10px] text-slate-400">semanas</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 12 Competencies -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">12 Competências Avaliadas na Prova Teórica (I–XII)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${compCounts.map(c => `
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border ${c.count === 0 ? 'border-rose-300' : 'border-slate-200/70 dark:border-slate-800'}">
+                <div class="min-w-0">
+                  <span class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 mr-1.5">${c.id}.</span>
+                  <span class="text-xs font-medium text-slate-700 dark:text-slate-300">${c.name}</span>
+                </div>
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md ${c.count === 0 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400'} flex-shrink-0">${c.count} sem</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 21 Domains -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">21 Domínios Transversais de Conteúdo (Art. 8º)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${domCounts.map(d => `
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border ${d.count === 0 ? 'border-rose-300' : 'border-slate-200/70 dark:border-slate-800'}">
+                <div class="min-w-0">
+                  <span class="font-mono text-xs font-bold text-slate-400 mr-1.5">#${d.id}</span>
+                  <span class="text-xs font-medium text-slate-700 dark:text-slate-300">${d.name}</span>
+                </div>
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md ${d.count === 0 ? 'bg-rose-100 text-rose-700' : 'bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300'} flex-shrink-0">${d.count} sem</span>
+              </div>
+            `).join('')}
           </div>
         </div>
       `;
     }
 
-    // --- ABA 4: MATÉRIAS P7 & P8 ---
-    function renderSubjects() {
-      const container = document.getElementById('tab-subjects');
+    // =========================================================================
+    // 9. RENDERIZAÇÃO: ABA 5 — CADERNO DE ERROS MULTIDIMENSIONAL
+    // =========================================================================
 
-      const renderColumn = (periodKey, title, subtitle) => {
-        const list = SUBJECTS_DATA[periodKey];
-        const totalCH = list.reduce((acc, s) => acc + s.ch, 0);
-        const doneCH = list.filter(s => state.subjects[s.id] === 'concluida').reduce((acc, s) => acc + s.ch, 0);
+    function renderErrors() {
+      const el = document.getElementById('tab-errors');
+      const ef = state.errorFilters;
 
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
-              <div>
-                <h3 class="text-base font-semibold text-slate-900">${title}</h3>
-                <p class="text-xs text-slate-500 mt-0.5">${subtitle}</p>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">${doneCH}/${totalCH}h</span>
+      const filtered = state.errors.filter(item => {
+        if (ef.area !== 'Todas' && item.area !== ef.area) return false;
+        if (ef.comp !== 'Todas' && item.comp !== ef.comp) return false;
+        return true;
+      });
+
+      el.innerHTML = `
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Caderno de Erros Multidimensional</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Indexe seus erros por Área Oficial, Competência (I–XII), Cenário do SUS e Causa Raiz.</p>
+        </div>
+
+        <!-- Add Error Form -->
+        <form onsubmit="addError(event)" class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Área Oficial</label>
+              <select id="err-area" required class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500">
+                ${OFFICIAL_AREAS.map(a => `<option value="${a.id}">${a.name}</option>`).join('')}
+              </select>
             </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Competência (I–XII)</label>
+              <select id="err-comp" required class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500">
+                ${COMPETENCIES.map(c => `<option value="${c.id}">${c.id} — ${c.name}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Cenário SUS</label>
+              <select id="err-sus" required class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500">
+                ${SUS_SCENARIOS.map(s => `<option value="${s}">${s}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Causa Raiz</label>
+              <select id="err-cause" required class="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500">
+                <option value="Lacuna teórica">Lacuna teórica</option>
+                <option value="Leitura incorreta do comando">Leitura incorreta do comando</option>
+                <option value="Má interpretação de exame">Má interpretação de exame</option>
+                <option value="Conduta incompatível com o nível SUS">Conduta incompatível com o nível SUS</option>
+              </select>
+            </div>
+          </div>
 
-            <div class="space-y-2.5">
-              ${list.map(s => {
-                const status = state.subjects[s.id] || 'pendente';
-                let statusLabel = 'Pendente';
-                let statusClasses = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200/70';
-                if (status === 'andamento') {
-                  statusLabel = 'Em andamento';
-                  statusClasses = 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100';
-                } else if (status === 'concluida') {
-                  statusLabel = 'Concluída';
-                  statusClasses = 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700';
-                }
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input type="text" id="err-desc" required placeholder="Descreva o conceito ou pegadinha que você errou (ex: critério de encaminhamento para CAPS vs UBS)..." class="flex-1 px-3.5 py-2 text-xs bg-slate-50 dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-500" />
+            <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors whitespace-nowrap">
+              + Registrar Erro
+            </button>
+          </div>
+        </form>
 
+        <!-- Error Filters -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select onchange="setErrorFilter('area', this.value)" class="px-3 py-1.5 text-xs bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+            <option value="Todas">Filtrar Área: Todas</option>
+            ${OFFICIAL_AREAS.map(a => `<option value="${a.id}" ${ef.area === a.id ? 'selected' : ''}>${a.name}</option>`).join('')}
+          </select>
+          <select onchange="setErrorFilter('comp', this.value)" class="px-3 py-1.5 text-xs bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+            <option value="Todas">Filtrar Competência: Todas</option>
+            ${COMPETENCIES.map(c => `<option value="${c.id}" ${ef.comp === c.id ? 'selected' : ''}>Comp. ${c.id}</option>`).join('')}
+          </select>
+          <span class="font-mono text-xs text-slate-400 ml-auto">${filtered.length} registro(s)</span>
+        </div>
+
+        <!-- Errors List -->
+        <div class="space-y-2.5">
+          ${filtered.length === 0 ? `
+            <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center text-xs text-slate-500">
+              Nenhum erro registrado ainda. Use o formulário acima sempre que errar ou acertar por chute.
+            </div>
+          ` : filtered.map(item => `
+            <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex items-start justify-between gap-4">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">${getAreaObj(item.area).name}</span>
+                  <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Comp. ${item.comp}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400">${item.sus}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400">${esc(item.cause)}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${esc(item.desc)}</p>
+              </div>
+              <button onclick="removeError('${item.id}')" title="Remover" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors flex-shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. RENDERIZAÇÃO: ABA 6 — GRADE UFPB (P7 & P8)
+    // =========================================================================
+
+    function renderUFPB() {
+      const el = document.getElementById('tab-ufpb');
+
+      const renderGroup = (period, subtitle) => {
+        const list = UFPB_COURSES.filter(c => c.period === period);
+        const done = list.filter(c => state.ufpb[c.id] === 'Concluída').length;
+        return `
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">${period} — ${subtitle}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Clique no status para alternar: Pendente → Em andamento → Concluída</p>
+              </div>
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${done}/${list.length}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${list.map(c => {
+                const st = state.ufpb[c.id] || 'Pendente';
+                const badgeCls = st === 'Concluída'
+                  ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800'
+                  : st === 'Em andamento'
+                  ? 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700';
                 return `
-                  <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-100 hover:border-slate-200 bg-slate-50/40 transition-colors">
+                  <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50/80 dark:bg-navy-850 border border-slate-200/60 dark:border-slate-800">
                     <div class="min-w-0">
-                      <div class="text-sm font-medium text-slate-900 leading-snug ${status === 'concluida' ? 'line-through text-slate-400' : ''}">${s.name}</div>
-                      <div class="flex flex-wrap items-center gap-2 mt-1">
-                        <span class="text-[11px] font-medium text-slate-500">${s.ch} CH</span>
-                        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${s.high ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-white text-slate-500 border border-slate-200'}">
-                          ${s.yield}
-                        </span>
-                      </div>
+                      <div class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${c.name}</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${c.ch} • Rendimento ENAMED: <strong class="text-slate-700 dark:text-slate-300">${c.yield}</strong></div>
                     </div>
-                    <button onclick="cycleSubjectStatus('${s.id}')" class="px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors flex-shrink-0 cursor-pointer ${statusClasses}">
-                      ${statusLabel}
+                    <button onclick="cycleUfpbStatus('${c.id}')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold whitespace-nowrap transition-all ${badgeCls}">
+                      ${st}
                     </button>
                   </div>
                 `;
@@ -950,257 +1230,195 @@
         `;
       };
 
-      container.innerHTML = `
+      el.innerHTML = `
         <div>
-          <h2 class="text-xl font-semibold text-slate-900 tracking-tight">Disciplinas do Ciclo Clínico (UFPB)</h2>
-          <p class="text-sm text-slate-500 mt-0.5">Clique no status de cada disciplina para alternar entre Pendente, Em andamento e Concluída.</p>
+          <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Grade UFPB — P7 & P8 (2027)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Acompanhamento das disciplinas do 7º e 8º períodos em paralelo à preparação do ENAMED.</p>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          ${renderColumn('P7', '2027.1 — Período 7', 'Foco ENAMED: Pediatria, DIP, Neo e Urgências Clínicas')}
-          ${renderColumn('P8', '2027.2 — Período 8', 'Foco ENAMED: Trauma, Neurologia e Psiquiatria')}
-        </div>
+        ${renderGroup('P7', '1º Semestre de 2027')}
+        ${renderGroup('P8', '2º Semestre de 2027')}
       `;
     }
 
     // =========================================================================
-    // 5. AÇÕES & EVENT HANDLERS
+    // 11. AÇÕES INTERATIVAS & BACKUP
     // =========================================================================
 
-    function switchTab(tabId) {
-      state.activeTab = tabId;
+    function toggleWeekStep(weekId, stepKey) {
+      state.weeks[weekId].steps[stepKey] = !state.weeks[weekId].steps[stepKey];
       saveState();
-      updateNavStyles();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
     }
 
-    function toggleSemester() {
-      state.activeSemester = state.activeSemester === '2027.1' ? '2027.2' : '2027.1';
+    function toggleExpandWeek(weekId) {
+      state.expandedWeek = state.expandedWeek === weekId ? null : weekId;
       saveState();
-      renderOverview();
-      showToast(`Semestre alterado para ${state.activeSemester}`);
+      renderSchedule();
     }
 
-    function setCurrentWeek(weekId) {
-      state.currentWeek = Number(weekId);
-      saveState();
-      renderOverview();
-    }
-
-    function goToWeekInSchedule(quarter) {
-      state.selectedQuarter = quarter;
-      state.selectedArea = 'Todas';
-      state.searchQuery = '';
+    function openWeekInSchedule(weekId) {
+      state.expandedWeek = weekId;
       state.activeTab = 'schedule';
       saveState();
       renderAll();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function toggleWeekField(weekId, field, value) {
-      if (!state.weeks[weekId]) state.weeks[weekId] = { teoria: false, questoes: false, acerto: '', nota: '' };
+    function updateWeekField(weekId, field, value) {
       state.weeks[weekId][field] = value;
       saveState();
       renderOverview();
+      updateSidebarStats();
+    }
+
+    function setFilter(key, val) {
+      state.filters[key] = val;
+      saveState();
       renderSchedule();
     }
 
-    function updateWeekScore(weekId, val) {
-      if (!state.weeks[weekId]) state.weeks[weekId] = { teoria: false, questoes: false, acerto: '', nota: '' };
-      if (val === '') {
-        state.weeks[weekId].acerto = '';
-      } else {
-        const num = Math.max(0, Math.min(100, Math.round(Number(val))));
-        state.weeks[weekId].acerto = isNaN(num) ? '' : num;
-      }
+    function updateMockField(mockId, field, value) {
+      state.mocks[mockId][field] = value;
       saveState();
+      renderMocks();
       renderOverview();
-      renderSchedule();
     }
 
-    function toggleNote(weekId) {
-      expandedNotes[weekId] = !expandedNotes[weekId];
-      renderSchedule();
-    }
-
-    function updateWeekNote(weekId, text) {
-      if (!state.weeks[weekId]) state.weeks[weekId] = { teoria: false, questoes: false, acerto: '', nota: '' };
-      state.weeks[weekId].nota = text;
+    function updateMockArea(mockId, areaId, value) {
+      state.mocks[mockId].areaScores[areaId] = value;
       saveState();
-      showToast('Anotação salva');
     }
 
-    function setQuarter(q) {
-      state.selectedQuarter = q;
+    function addError(e) {
+      e.preventDefault();
+      const area = document.getElementById('err-area').value;
+      const comp = document.getElementById('err-comp').value;
+      const sus = document.getElementById('err-sus').value;
+      const cause = document.getElementById('err-cause').value;
+      const desc = document.getElementById('err-desc').value.trim();
+      if (!desc) return;
+      state.errors.unshift({ id: 'err_' + Date.now(), area, comp, sus, cause, desc });
       saveState();
-      renderSchedule();
+      renderErrors();
+      updateSidebarStats();
+      showToast('Erro registrado no caderno.');
     }
 
-    function setAreaFilter(area) {
-      state.selectedArea = area;
+    function removeError(id) {
+      state.errors = state.errors.filter(e => e.id !== id);
       saveState();
-      renderSchedule();
+      renderErrors();
+      updateSidebarStats();
     }
 
-    function setSearchQuery(val) {
-      state.searchQuery = val;
+    function setErrorFilter(key, val) {
+      state.errorFilters[key] = val;
       saveState();
-      const input = document.getElementById('schedule-search-input');
-      const pos = input ? input.selectionStart : val.length;
-      renderSchedule();
-      const newInput = document.getElementById('schedule-search-input');
-      if (newInput) {
-        newInput.focus();
-        newInput.setSelectionRange(pos, pos);
-      }
+      renderErrors();
     }
 
-    function clearScheduleFilters() {
-      state.selectedQuarter = 'Todos';
-      state.selectedArea = 'Todas';
-      state.searchQuery = '';
+    function cycleUfpbStatus(courseId) {
+      const order = ['Pendente', 'Em andamento', 'Concluída'];
+      const cur = state.ufpb[courseId] || 'Pendente';
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      state.ufpb[courseId] = next;
       saveState();
-      renderSchedule();
+      renderUFPB();
     }
-
-    function toggleExamWeekMode() {
-      state.examWeekMode = !state.examWeekMode;
-      saveState();
-      renderRoutine();
-      renderOverview();
-      showToast(state.examWeekMode ? 'Modo Semana de Prova ativado' : 'Modo Semana Padrão restaurado');
-    }
-
-    function toggleInepStep(idx, checked) {
-      state.inepChecklist[idx] = checked;
-      saveState();
-      renderRoutine();
-    }
-
-    function resetInepChecklist() {
-      state.inepChecklist = [false, false, false, false];
-      saveState();
-      renderRoutine();
-      showToast('Checklist reiniciado');
-    }
-
-    function cycleSubjectStatus(subjectId) {
-      const order = ['pendente', 'andamento', 'concluida'];
-      const current = state.subjects[subjectId] || 'pendente';
-      const next = order[(order.indexOf(current) + 1) % order.length];
-      state.subjects[subjectId] = next;
-      saveState();
-      renderSubjects();
-    }
-
-    // =========================================================================
-    // 6. BACKUP (EXPORT / IMPORT / RESET) & TOAST
-    // =========================================================================
 
     function openBackupModal() {
-      hideResetConfirm();
-      const modal = document.getElementById('backup-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const m = document.getElementById('backup-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
     }
 
     function closeBackupModal() {
-      const modal = document.getElementById('backup-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const m = document.getElementById('backup-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
     }
 
-    function showResetConfirm() {
-      document.getElementById('reset-initial').classList.add('hidden');
-      document.getElementById('reset-confirm').classList.remove('hidden');
-    }
-
-    function hideResetConfirm() {
-      document.getElementById('reset-initial').classList.remove('hidden');
-      document.getElementById('reset-confirm').classList.add('hidden');
-    }
-
-    function confirmReset() {
-      state = getDefaultState();
-      expandedNotes = {};
-      saveState();
-      renderAll();
-      closeBackupModal();
-      showToast('Progresso resetado com sucesso');
-    }
-
-    function exportData() {
-      const dataStr = JSON.stringify(state, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `cronograma-enamed-2027-backup.json`;
-      document.body.appendChild(a);
+      a.download = 'enamed_2027_backup_36sem.json';
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Backup JSON baixado');
+      closeBackupModal();
+      showToast('Backup JSON exportado!');
     }
 
-    function importData(event) {
+    function importJSON(event) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!parsed || typeof parsed !== 'object' || !parsed.weeks) {
-            throw new Error('Formato inválido');
-          }
-          const def = getDefaultState();
+          const def = createDefaultState();
           state = {
             ...def,
             ...parsed,
-            weeks: { ...def.weeks, ...parsed.weeks },
-            subjects: { ...def.subjects, ...(parsed.subjects || {}) }
+            weeks: { ...def.weeks, ...(parsed.weeks || {}) },
+            mocks: { ...def.mocks, ...(parsed.mocks || {}) },
+            ufpb: { ...def.ufpb, ...(parsed.ufpb || {}) },
+            errors: Array.isArray(parsed.errors) ? parsed.errors : []
           };
           saveState();
+          applyTheme();
           renderAll();
           closeBackupModal();
-          showToast('Backup restaurado com sucesso');
+          showToast('Backup restaurado com sucesso!');
         } catch (err) {
-          showToast('Erro: arquivo JSON inválido');
+          showToast('Arquivo JSON inválido.');
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2400);
     }
 
     // =========================================================================
-    // 7. INICIALIZAÇÃO
+    // 12. RENDERIZAÇÃO GLOBAL & INICIALIZAÇÃO
     // =========================================================================
 
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    function updateSidebarStats() {
+      const m = getGlobalMetrics();
+      const pctEl = document.getElementById('sidebar-pct');
+      const barEl = document.getElementById('sidebar-bar');
+      const errEl = document.getElementById('sidebar-error-count');
+      if (pctEl) pctEl.textContent = m.pct + '%';
+      if (barEl) barEl.style.width = m.pct + '%';
+      if (errEl) errEl.textContent = state.errors.length;
+    }
+
+    function renderAll() {
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.className = `nav-item w-full flex items-center ${btn.children.length > 2 || btn.dataset.tab === 'schedule' || btn.dataset.tab === 'mocks' || btn.dataset.tab === 'errors' ? 'justify-between' : 'gap-3'} px-3 py-2.5 rounded-xl text-sm font-semibold transition-all ` +
+          (active
+            ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400'
+            : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70');
       });
 
-      // Fechar modal clicando fora
-      document.getElementById('backup-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'backup-modal') closeBackupModal();
-      });
+      document.querySelectorAll('.tab-panel').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById('tab-' + state.activeTab);
+      if (activeSec) activeSec.classList.remove('hidden');
 
+      updateCountdown();
+      updateSidebarStats();
+
+      if (state.activeTab === 'overview') renderOverview();
+      if (state.activeTab === 'schedule') renderSchedule();
+      if (state.activeTab === 'mocks') renderMocks();
+      if (state.activeTab === 'audit') renderAudit();
+      if (state.activeTab === 'errors') renderErrors();
+      if (state.activeTab === 'ufpb') renderUFPB();
+    }
+
+    window.onload = function() {
+      applyTheme();
       renderAll();
-    });
+    };
   </script>
 </body>
 </html>
