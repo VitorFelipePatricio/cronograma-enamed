@@ -6,7 +6,7 @@
   <title>ENAMED 2027 — Command Center (36 Semanas)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Figtree:wght@400;500;600;700;800&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,7 +14,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Figtree"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
@@ -29,7 +29,7 @@
     };
   </script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    body { font-family: 'Figtree', system-ui, sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -37,6 +37,25 @@
     ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.6); }
     .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    h1, h2, .map h3 { font-family: 'Bricolage Grotesque', 'Figtree', sans-serif; }
+    .map { background: #12343b; color: #eef7f4; border-radius: 24px; padding: clamp(18px, 3vw, 32px); }
+    .map h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.1; }
+    .map p { font-size: 13px; color: #a9c9c3; margin: 4px 0 16px; }
+    .map .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 12px; }
+    .map .row > b { width: 56px; }
+    .map .row > div { flex: 1; min-width: 240px; display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+    .map .row button { aspect-ratio: 1; border-radius: 10px; font-weight: 700; background: linear-gradient(to top, #1f9d7a var(--p), #1e4a52 var(--p)); transition: transform .15s; }
+    .map .row button:hover { transform: scale(1.15); }
+    .map .mock { box-shadow: inset 0 0 0 2px #ffc857; }
+    .map .now { outline: 3px solid #ff7a66; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 50% { outline-color: transparent; } }
+    .map button:focus-visible { outline: 3px solid #fff; }
+    .draw, #draw button { margin-top: 12px; background: #ffc857; color: #12343b; font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 12px; }
+    #draw h3 { font-size: 17px; margin-top: 16px; }
+    #draw label { display: block; font-size: 14px; padding: 3px 0; cursor: pointer; }
+    #draw input:checked { accent-color: #ffc857; }
+    .extra { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: rgba(31,157,122,.14); }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
@@ -205,18 +224,21 @@
     ];
 
     const COMPETENCIES = [
-      { id: 'I',    name: 'Equidade e diversidade' },
-      { id: 'II',   name: 'Diagnóstico clínico e propedêutica' },
-      { id: 'III',  name: 'Exames complementares (uso racional)' },
-      { id: 'IV',   name: 'Planejamento terapêutico colaborativo' },
-      { id: 'V',    name: 'Urgências e emergências' },
-      { id: 'VI',   name: 'Intervenção coletiva e planejamento em saúde' },
-      { id: 'VII',  name: 'Educação, promoção e vigilância em saúde' },
-      { id: 'VIII', name: 'Políticas de saúde, SUS e redes de atenção' },
-      { id: 'IX',   name: 'Registro e documentos médicos (DO, CAT, prontuário)' },
-      { id: 'X',    name: 'Ética médica, bioética e sigilo profissional' },
-      { id: 'XI',   name: 'Educação permanente, MBE e leitura crítica' },
-      { id: 'XII',  name: 'Novas tecnologias, telessaúde e sistemas de informação' }
+      { id: 'I', name: 'Respeito à singularidade, equidade e direitos humanos' },
+      { id: 'II', name: 'Hipóteses diagnósticas e plano propedêutico' },
+      { id: 'III', name: 'Exames complementares (uso racional)' },
+      { id: 'IV', name: 'Plano terapêutico individual e colaborativo' },
+      { id: 'V', name: 'Urgências e emergências' },
+      { id: 'VI', name: 'Procedimentos clínicos e cirúrgicos' },
+      { id: 'VII', name: 'Necessidades de saúde e intervenção coletiva' },
+      { id: 'VIII', name: 'Educação, promoção, prevenção e vigilância' },
+      { id: 'IX', name: 'Políticas, SUS e redes de atenção' },
+      { id: 'X', name: 'Comunicação' },
+      { id: 'XI', name: 'Trabalho em equipe' },
+      { id: 'XII', name: 'Prontuário e documentos médicos' },
+      { id: 'XIII', name: 'Ética, deontologia e sigilo' },
+      { id: 'XIV', name: 'Autorreflexão, educação permanente e evidências' },
+      { id: 'XV', name: 'Tecnologias de informação e comunicação' }
     ];
 
     const SUS_SCENARIOS = [
@@ -249,47 +271,51 @@
 
     const WEEKS_DATA = [
       // CICLO 1 (Sem 1–12)
-      { id: 1,  cycle: 'C1', title: 'SUS, Leis Orgânicas, Financiamento, Determinantes Sociais e Participação Social', areas: ['SC', 'MFC'], competencias: ['I', 'VI', 'VII', 'VIII'], cenarios_sus: ['APS'], dominios_art8: [2, 3, 5, 13, 14, 15] },
-      { id: 2,  cycle: 'C1', title: '6 Redes de Atenção (APS, RUE, RAPS, Materno-Infantil, Crônicas, Reabilitação), Referência/Contrarreferência e Acolhimento', areas: ['SC', 'MFC'], competencias: ['VI', 'VII', 'VIII'], cenarios_sus: ['APS', 'RUE', 'RAPS', 'Crônicas', 'Reabilitação'], dominios_art8: [3, 5, 13, 14, 15, 19] },
-      { id: 3,  cycle: 'C1', title: 'Infectologia I — Arboviroses, Zoonoses, Medicina Tropical, Sepse e Choque Séptico', areas: ['CM', 'SC'], competencias: ['II', 'III', 'IV', 'V', 'VII'], cenarios_sus: ['APS', 'RUE'], dominios_art8: [1, 6, 9, 10, 17] },
-      { id: 4,  cycle: 'C1', title: 'Infectologia II — Sífilis (Adquirida/Gestacional), Hepatites Virais, Meningites, HIV/Oportunistas, Tuberculose e IRAS', areas: ['CM', 'SC'], competencias: ['II', 'III', 'IV', 'V', 'VII', 'IX'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 8, 9, 10, 17] },
-      { id: 5,  cycle: 'C1', title: 'Cardiologia I — HAS, Insuficiência Cardíaca, SCA (com/sem supra) e Emergências Cardiovasculares/PCR', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 9, 10, 11] },
+      { id: 1,  cycle: 'C1', title: 'SUS, Leis Orgânicas, Financiamento, Determinantes Sociais e Participação Social', areas: ['SC', 'MFC'], competencias: ['I', 'VII', 'VIII', 'IX'], cenarios_sus: ['APS'], dominios_art8: [2, 3, 5, 13, 14, 15] },
+      { id: 2,  cycle: 'C1', title: '6 Redes de Atenção (APS, RUE, RAPS, Materno-Infantil, Crônicas, Reabilitação), Referência/Contrarreferência e Acolhimento', areas: ['SC', 'MFC'], competencias: ['VII', 'VIII', 'IX', 'XI'], cenarios_sus: ['APS', 'RUE', 'RAPS', 'Crônicas', 'Reabilitação'], dominios_art8: [3, 5, 13, 14, 15, 19] },
+      { id: 3,  cycle: 'C1', title: 'Infectologia I — Arboviroses, Zoonoses, Medicina Tropical, Sepse e Choque Séptico', areas: ['CM', 'SC'], competencias: ['II', 'III', 'IV', 'V', 'VIII'], cenarios_sus: ['APS', 'RUE'], dominios_art8: [1, 6, 9, 10, 17] },
+      { id: 4,  cycle: 'C1', title: 'Infectologia II — Sífilis (Adquirida/Gestacional), Hepatites Virais, Meningites, HIV/Oportunistas, Tuberculose e IRAS', areas: ['CM', 'SC'], competencias: ['II', 'III', 'IV', 'V', 'VIII', 'XII'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 8, 9, 10, 17] },
+      { id: 5,  cycle: 'C1', title: 'Cardiologia I — HAS, Insuficiência Cardíaca, SCA (com/sem supra) e Emergências Cardiovasculares/PCR', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V', 'VI'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 9, 10, 11] },
       { id: 6,  cycle: 'C1', title: 'Cardiologia II — Arritmias/Fibrilação Atrial, Valvopatias (inclusive na gestação) e Doenças Vasculares Periféricas', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['RUE', 'Crônicas', 'Materno-Infantil'], dominios_art8: [1, 6, 9, 10, 11] },
       { id: 7,  cycle: 'C1', title: 'Pneumologia — Asma, DPOC, PAC, Derrame Pleural, TEP e Insuficiência Respiratória', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 9, 10] },
       { id: 8,  cycle: 'C1', title: 'Nefrologia — DHE (Sódio/Potássio), Distúrbios Ácido-Base, LRA, DRC, Síndromes Nefrítica/Nefrótica e ITU', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 9, 10] },
-      { id: 9,  cycle: 'C1', title: 'Saúde Mental I — Exame Psíquico, Depressão, Transtorno Bipolar, Ansiedade/TOC e Psicofarmacologia', areas: ['SM', 'MFC'], competencias: ['I', 'II', 'IV', 'VIII'], cenarios_sus: ['APS', 'RAPS'], dominios_art8: [3, 4, 6, 7, 9, 10] },
-      { id: 10, cycle: 'C1', title: 'Saúde Mental II — Psicose/Esquizofrenia na RAPS, Suicídio/Autoagressão, Emergências Psiquiátricas e Legislação/Internação', areas: ['SM', 'MFC'], competencias: ['I', 'II', 'IV', 'V', 'VIII', 'X'], cenarios_sus: ['RAPS', 'RUE', 'Reabilitação'], dominios_art8: [3, 4, 5, 9, 10, 12] },
-      { id: 11, cycle: 'C1', title: 'Planejamento em Saúde, Indicadores, Sistemas de Informação (SIM/SINASC/SINAN/e-SUS), Notificação Compulsória e Vigilância', areas: ['SC'], competencias: ['VI', 'VII', 'IX', 'XII'], cenarios_sus: ['APS'], dominios_art8: [8, 15, 16, 17, 21] },
-      { id: 12, cycle: 'C1', isMock: true, mockId: 1, title: 'Revisão Ciclo 1 + SIMULADO 1 (ENAMED 2025 Oficial — 100q em 5h)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [3,4,6,8,9,10,14,16,17] },
+      { id: 9,  cycle: 'C1', title: 'Saúde Mental I — Exame Psíquico, Depressão, Transtorno Bipolar, Ansiedade/TOC e Psicofarmacologia', areas: ['SM', 'MFC'], competencias: ['I', 'II', 'IV', 'IX', 'X'], cenarios_sus: ['APS', 'RAPS'], dominios_art8: [3, 4, 6, 7, 9, 10] },
+      { id: 10, cycle: 'C1', title: 'Saúde Mental II — Psicose/Esquizofrenia na RAPS, Suicídio/Autoagressão, Emergências Psiquiátricas e Legislação/Internação', areas: ['SM', 'MFC'], competencias: ['I', 'II', 'IV', 'V', 'IX', 'X', 'XIII'], cenarios_sus: ['RAPS', 'RUE', 'Reabilitação'], dominios_art8: [3, 4, 5, 9, 10, 12] },
+      { id: 11, cycle: 'C1', title: 'Planejamento em Saúde, Indicadores, Sistemas de Informação (SIM/SINASC/SINAN/e-SUS), Notificação Compulsória e Vigilância', areas: ['SC'], competencias: ['VII', 'VIII', 'XII', 'XV'], cenarios_sus: ['APS'], dominios_art8: [8, 15, 16, 17, 21] },
+      { id: 12, cycle: 'C1', isMock: true, mockId: 1, title: 'Revisão Ciclo 1 + SIMULADO 1 (ENAMED 2025 Oficial — 100q em 5h)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I', 'II', 'III', 'IV', 'V', 'VII', 'VIII', 'IX', 'XII', 'XIII', 'XIV', 'XV'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [3,4,6,8,9,10,14,16,17] },
 
       // CICLO 2 (Sem 13–24)
       { id: 13, cycle: 'C2', title: 'Endocrinologia — Diabetes Mellitus (Ambulatorial, Insulina, CAD/EHH), Tireoide, Adrenal/Cálcio e Obesidade', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 9, 10, 11] },
       { id: 14, cycle: 'C2', title: 'Hematologia — Anemias (Ferropriva, Megaloblástica, Falciforme/Crise Álgica) e Coagulopatias', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [1, 6, 9, 10, 11] },
       { id: 15, cycle: 'C2', title: 'Gastroenterologia e Hepatologia — DRGE, Doença Ulcerosa, HDA/HDB, Cirrose/Hipertensão Portal/Esquistossomose e DII', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas'], dominios_art8: [6, 9, 10] },
-      { id: 16, cycle: 'C2', title: 'Cirurgia Digestiva — Vias Biliares (Colecistite, Colangite/Tokyo), Pancreatite Aguda/Biliar e Abdome Agudo', areas: ['CIR', 'CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['RUE'], dominios_art8: [6, 9, 10] },
-      { id: 17, cycle: 'C2', title: 'Pediatria I — Puericultura, Aleitamento Materno, Crescimento, DNPM e Imunizações (PNI)', areas: ['PED'], competencias: ['II', 'IV', 'VII'], cenarios_sus: ['APS', 'Materno-Infantil'], dominios_art8: [2, 6, 9, 10, 11, 13] },
-      { id: 18, cycle: 'C2', title: 'Pediatria II — Neonatologia: Reanimação Neonatal, Icterícia e Sepse Neonatal Precoce/Tardia', areas: ['PED'], competencias: ['II', 'IV', 'V'], cenarios_sus: ['Materno-Infantil', 'RUE'], dominios_art8: [2, 6, 9, 10, 11] },
-      { id: 19, cycle: 'C2', title: 'Obstetrícia I — Pré-natal Habitual e Alto Risco, Síndromes Hipertensivas, DMG e Infecções Gestacionais (Sífilis, HIV, TORCH)', areas: ['GO'], competencias: ['II', 'III', 'IV', 'V', 'VII'], cenarios_sus: ['APS', 'Materno-Infantil'], dominios_art8: [6, 9, 10, 11, 13] },
-      { id: 20, cycle: 'C2', title: 'Obstetrícia II — Hemorragias da 1ª e 2ª Metades, Trabalho de Parto e Assistência ao Puerpério', areas: ['GO'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['Materno-Infantil', 'RUE'], dominios_art8: [6, 9, 10, 11] },
-      { id: 21, cycle: 'C2', title: 'Trauma (ATLS) — Politraumatizado, Trauma Torácico, Abdominal, TCE e Queimados', areas: ['CIR'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['RUE'], dominios_art8: [6, 9, 10] },
-      { id: 22, cycle: 'C2', title: 'Perioperatório (ASA/Mallampati), Feridas/Cicatrização, Ortopedia Prevalente e Cirurgia Pediátrica', areas: ['CIR', 'PED'], competencias: ['II', 'III', 'IV'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [6, 9, 10] },
-      { id: 23, cycle: 'C2', title: 'MBE, Metodologia Científica e Testes Diagnósticos (Desenhos de Estudo, Sensibilidade/Especificidade, VPP/VPN, RR/OR/NNT)', areas: ['SC'], competencias: ['III', 'VII', 'XI'], cenarios_sus: ['APS'], dominios_art8: [16, 20] },
-      { id: 24, cycle: 'C2', isMock: true, mockId: 2, title: 'Revisão Ciclo 2 + SIMULADO 2 (Revalida INEP Recente — 100q em 5h)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [6,9,10,11,16,20] },
+      { id: 16, cycle: 'C2', title: 'Cirurgia Digestiva — Vias Biliares (Colecistite, Colangite/Tokyo), Pancreatite Aguda/Biliar e Abdome Agudo', areas: ['CIR', 'CM'], competencias: ['II', 'III', 'IV', 'V', 'VI'], cenarios_sus: ['RUE'], dominios_art8: [6, 9, 10] },
+      { id: 17, cycle: 'C2', title: 'Pediatria I — Puericultura, Aleitamento Materno, Crescimento, DNPM e Imunizações (PNI)', areas: ['PED'], competencias: ['II', 'IV', 'VIII', 'X'], cenarios_sus: ['APS', 'Materno-Infantil'], dominios_art8: [2, 6, 9, 10, 11, 13] },
+      { id: 18, cycle: 'C2', title: 'Pediatria II — Neonatologia: Reanimação Neonatal, Icterícia e Sepse Neonatal Precoce/Tardia', areas: ['PED'], competencias: ['II', 'IV', 'V', 'VI'], cenarios_sus: ['Materno-Infantil', 'RUE'], dominios_art8: [2, 6, 9, 10, 11] },
+      { id: 19, cycle: 'C2', title: 'Obstetrícia I — Pré-natal Habitual e Alto Risco, Síndromes Hipertensivas, DMG e Infecções Gestacionais (Sífilis, HIV, TORCH)', areas: ['GO'], competencias: ['II', 'III', 'IV', 'V', 'VIII', 'X'], cenarios_sus: ['APS', 'Materno-Infantil'], dominios_art8: [6, 9, 10, 11, 13] },
+      { id: 20, cycle: 'C2', title: 'Obstetrícia II — Hemorragias da 1ª e 2ª Metades, Trabalho de Parto e Assistência ao Puerpério', areas: ['GO'], competencias: ['II', 'III', 'IV', 'V', 'VI'], cenarios_sus: ['Materno-Infantil', 'RUE'], dominios_art8: [6, 9, 10, 11] },
+      { id: 21, cycle: 'C2', title: 'Trauma (ATLS) — Politraumatizado, Trauma Torácico, Abdominal, TCE e Queimados', areas: ['CIR'], competencias: ['II', 'III', 'IV', 'V', 'VI', 'XI'], cenarios_sus: ['RUE'], dominios_art8: [6, 9, 10] },
+      { id: 22, cycle: 'C2', title: 'Perioperatório (ASA/Mallampati), Feridas/Cicatrização, Ortopedia Prevalente e Cirurgia Pediátrica', areas: ['CIR', 'PED'], competencias: ['II', 'III', 'IV', 'VI'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [6, 9, 10] },
+      { id: 23, cycle: 'C2', title: 'MBE, Metodologia Científica e Testes Diagnósticos (Desenhos de Estudo, Sensibilidade/Especificidade, VPP/VPN, RR/OR/NNT)', areas: ['SC'], competencias: ['III', 'VIII', 'XIV'], cenarios_sus: ['APS'], dominios_art8: [16, 20] },
+      { id: 24, cycle: 'C2', isMock: true, mockId: 2, title: 'Revisão Ciclo 2 + SIMULADO 2 (Revalida INEP Recente — 100q em 5h)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I', 'II', 'III', 'IV', 'V', 'VII', 'VIII', 'IX', 'XII', 'XIII', 'XIV', 'XV'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [6,9,10,11,16,20] },
 
       // CICLO 3 (Sem 25–36)
-      { id: 25, cycle: 'C3', title: 'Ginecologia I — Planejamento Familiar, Contracepção (DIU, Implante, Critérios de Elegibilidade), Rastreamento CA Colo/HPV e Mama', areas: ['GO', 'MFC'], competencias: ['I', 'II', 'III', 'IV', 'VII'], cenarios_sus: ['APS', 'Materno-Infantil'], dominios_art8: [5, 6, 9, 10, 11, 13] },
-      { id: 26, cycle: 'C3', title: 'Ginecologia II — ISTs/Corrimentos, Sangramento Uterino Anormal (SUA), SOP/Amenorreia, Endometriose e Infertilidade', areas: ['GO'], competencias: ['II', 'III', 'IV'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [6, 9, 10, 11] },
-      { id: 27, cycle: 'C3', title: 'Pediatria III — Emergências Pediátricas (Choque/Sepse, Desidratação, Crise Asmática, Convulsão, Anafilaxia, Maus-tratos)', areas: ['PED'], competencias: ['II', 'IV', 'V', 'IX', 'X'], cenarios_sus: ['RUE', 'APS'], dominios_art8: [4, 6, 8, 9, 10] },
-      { id: 28, cycle: 'C3', title: 'Pediatria IV — Doenças Prevalentes (PAC, Bronquiolite, Diarreia, TB Infantil, Exantemáticas), Crônicas e Neurodesenvolvimento (TDAH/TOD/TEA)', areas: ['PED', 'SM'], competencias: ['II', 'IV', 'VII'], cenarios_sus: ['APS', 'RAPS', 'Crônicas'], dominios_art8: [6, 9, 10, 12] },
+      { id: 25, cycle: 'C3', title: 'Ginecologia I — Planejamento Familiar, Contracepção (DIU, Implante, Critérios de Elegibilidade), Rastreamento CA Colo/HPV e Mama', areas: ['GO', 'MFC'], competencias: ['I', 'II', 'III', 'IV', 'VIII'], cenarios_sus: ['APS', 'Materno-Infantil'], dominios_art8: [5, 6, 9, 10, 11, 13] },
+      { id: 26, cycle: 'C3', title: 'Ginecologia II — ISTs/Corrimentos, Sangramento Uterino Anormal (SUA), SOP/Amenorreia, Endometriose e Infertilidade', areas: ['GO'], competencias: ['II', 'III', 'IV', 'VI', 'X'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [6, 9, 10, 11] },
+      { id: 27, cycle: 'C3', title: 'Pediatria III — Emergências Pediátricas (Choque/Sepse, Desidratação, Crise Asmática, Convulsão, Anafilaxia, Maus-tratos)', areas: ['PED'], competencias: ['II', 'IV', 'V', 'VI', 'XI', 'XII', 'XIII'], cenarios_sus: ['RUE', 'APS'], dominios_art8: [4, 6, 8, 9, 10] },
+      { id: 28, cycle: 'C3', title: 'Pediatria IV — Doenças Prevalentes (PAC, Bronquiolite, Diarreia, TB Infantil, Exantemáticas), Crônicas e Neurodesenvolvimento (TDAH/TOD/TEA)', areas: ['PED', 'SM'], competencias: ['II', 'IV', 'VIII'], cenarios_sus: ['APS', 'RAPS', 'Crônicas'], dominios_art8: [6, 9, 10, 12] },
       { id: 29, cycle: 'C3', title: 'Neurologia e Reumatologia — AVC, Cefaleias, Epilepsia; AR, LES, Espondiloartrites, Gota, Fibromialgia e Vasculites', areas: ['CM'], competencias: ['II', 'III', 'IV', 'V'], cenarios_sus: ['APS', 'RUE', 'Crônicas', 'Reabilitação'], dominios_art8: [6, 9, 10, 11, 12] },
-      { id: 30, cycle: 'C3', title: 'Dermatologia Ampliada — Hanseníase + Dermatoses Prevalentes (Micoses, Eczemas, Farmacodermias, Câncer de Pele, Escabiose)', areas: ['CM', 'MFC'], competencias: ['II', 'IV', 'VII'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [6, 9, 10, 11] },
-      { id: 31, cycle: 'C3', title: 'Oftalmologia, ORL, Geriatria e Cuidados Paliativos — Olho Vermelho, Glaucoma, Otites/Vertigem, Síndromes Geriátricas, Dor/Opioides e Paliativos na APS', areas: ['CM', 'MFC'], competencias: ['II', 'IV', 'V', 'VIII', 'X'], cenarios_sus: ['APS', 'Crônicas', 'Reabilitação'], dominios_art8: [4, 7, 9, 10, 12] },
-      { id: 32, cycle: 'C3', title: 'Saúde Mental III — Álcool/Substâncias (Redução de Danos), Transtornos Alimentares, Trauma/Luto, Sexualidade e Populações Vulneráveis', areas: ['SM', 'MFC'], competencias: ['I', 'II', 'IV', 'VIII', 'X'], cenarios_sus: ['APS', 'RAPS', 'Reabilitação'], dominios_art8: [3, 4, 5, 7, 9, 10, 12] },
-      { id: 33, cycle: 'C3', title: 'Saúde do Trabalhador (CEREST, CAT, LER/DORT, Pneumoconioses, Intoxicações) e Saúde Ambiental, Clima e Desastres', areas: ['SC', 'MFC'], competencias: ['I', 'VI', 'VII', 'VIII', 'IX'], cenarios_sus: ['APS', 'RUE'], dominios_art8: [3, 5, 8, 17, 18] },
-      { id: 34, cycle: 'C3', title: 'Ética Médica (CEM Arts. 73/74), Bioética, Documentos Médicos (DO, Prontuário), LGPD, Telessaúde e Trabalho Interprofissional', areas: ['MFC', 'SC'], competencias: ['IV', 'IX', 'X', 'XII'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [4, 7, 8, 19, 21] },
-      { id: 35, cycle: 'C3', isMock: true, mockId: 3, title: 'Revisão de Alta Rentabilidade + SIMULADO 3 (ENAMED 2026 Oficial — 100q em 5h)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [3,4,6,8,9,10,14,16,17,20] },
-      { id: 36, cycle: 'C3', isFinal: true, title: 'Fechamento Final, Revisão Cirúrgica do Caderno de Erros e Prontidão para a Prova (Sem estudo pós-prova)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21] }
+      { id: 30, cycle: 'C3', title: 'Dermatologia Ampliada — Hanseníase + Dermatoses Prevalentes (Micoses, Eczemas, Farmacodermias, Câncer de Pele, Escabiose)', areas: ['CM', 'MFC'], competencias: ['II', 'IV', 'VIII'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [6, 9, 10, 11] },
+      { id: 31, cycle: 'C3', title: 'Oftalmologia, ORL, Geriatria e Cuidados Paliativos — Olho Vermelho, Glaucoma, Otites/Vertigem, Síndromes Geriátricas, Dor/Opioides e Paliativos na APS', areas: ['CM', 'MFC'], competencias: ['II', 'IV', 'V', 'IX', 'X', 'XIII'], cenarios_sus: ['APS', 'Crônicas', 'Reabilitação'], dominios_art8: [4, 7, 9, 10, 12] },
+      { id: 32, cycle: 'C3', title: 'Saúde Mental III — Álcool/Substâncias (Redução de Danos), Transtornos Alimentares, Trauma/Luto, Sexualidade e Populações Vulneráveis', areas: ['SM', 'MFC'], competencias: ['I', 'II', 'IV', 'IX', 'X', 'XIII'], cenarios_sus: ['APS', 'RAPS', 'Reabilitação'], dominios_art8: [3, 4, 5, 7, 9, 10, 12] },
+      { id: 33, cycle: 'C3', title: 'Saúde do Trabalhador (CEREST, CAT, LER/DORT, Pneumoconioses, Intoxicações) e Saúde Ambiental, Clima e Desastres', areas: ['SC', 'MFC'], competencias: ['I', 'VII', 'VIII', 'IX', 'XII'], cenarios_sus: ['APS', 'RUE'], dominios_art8: [3, 5, 8, 17, 18] },
+      { id: 34, cycle: 'C3', title: 'Ética Médica (CEM Arts. 73/74), Bioética, Documentos Médicos (DO, Prontuário), LGPD, Telessaúde e Trabalho Interprofissional', areas: ['MFC', 'SC'], competencias: ['IV', 'X', 'XI', 'XII', 'XIII', 'XV'], cenarios_sus: ['APS', 'Crônicas'], dominios_art8: [4, 7, 8, 19, 21] },
+      { id: 35, cycle: 'C3', isMock: true, mockId: 3, title: 'Revisão de Alta Rentabilidade + SIMULADO 3 (ENAMED 2026 Oficial — 100q em 5h)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I', 'II', 'III', 'IV', 'V', 'VII', 'VIII', 'IX', 'XII', 'XIII', 'XIV', 'XV'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [3,4,6,8,9,10,14,16,17,20] },
+      { id: 36, cycle: 'C3', isFinal: true, title: 'Fechamento Final, Revisão Cirúrgica do Caderno de Erros e Prontidão para a Prova (Sem estudo pós-prova)', areas: ['CM', 'PED', 'GO', 'SC', 'MFC', 'SM', 'CIR'], competencias: ['I', 'II', 'III', 'IV', 'V', 'VII', 'VIII', 'IX', 'XII', 'XIII', 'XIV', 'XV'], cenarios_sus: ['APS','RUE','Materno-Infantil','RAPS','Crônicas','Reabilitação'], dominios_art8: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21] }
     ];
+
+    const EXTRAS = {"1": ["Atributos essenciais e derivados da APS", "Financiamento e organização atual do SUS"], "2": ["Abordagem familiar e comunitária"], "3": ["Malária, leishmaniose, Chagas e parasitoses"], "8": ["Gasometria na prática"], "14": ["Oncologia clínica e urgências oncológicas"], "15": ["Doenças pancreáticas", "Hepatopatias além da cirrose"], "16": ["Apendicite e hérnias", "Obstrução e perfuração"], "17": ["Desnutrição e deficiências", "Diabetes e endocrinopatias na infância"], "19": ["Pré-natal longitudinal na APS"], "20": ["Cesariana e parto operatório", "Distócias"], "22": ["Infecção cirúrgica e antibioticoprofilaxia", "Complicações pós-operatórias", "Cólica renal, retenção urinária e torção testicular"], "25": ["Rastreamentos e prevenção quaternária"], "26": ["Climatério", "Neoplasias ginecológicas", "Mama benigna"], "27": ["Violência infantil e proteção integral"], "28": ["Cardiopatias congênitas e sopros", "Hematologia pediátrica"], "29": ["Artrite séptica e monoartrites"], "36": ["Corrigir o Simulado 3 e revisar os erros"]};
+    const PRACTICE = { 5: 'Treinar: RCP e desfibrilação', 18: 'Treinar: reanimação neonatal', 21: 'Treinar: via aérea, drenagem de tórax e equipe de trauma', 22: 'Treinar: sutura e drenagem de abscesso', 27: 'Treinar: comunicação em alça fechada na emergência', 2: 'Treinar: discussão de caso em equipe multiprofissional' };
+    WEEKS_DATA.forEach(w => w.extras = (EXTRAS[w.id] || []).concat(PRACTICE[w.id] || []));
 
     const MOCKS_META = [
       { id: 1, weekId: 12, title: 'Simulado 1', ref: 'ENAMED 2025 Oficial', subtitle: 'Fechamento do Ciclo 1 (Sem 12)' },
@@ -602,6 +628,30 @@
     // 5. RENDERIZAÇÃO: ABA 1 — VISÃO GERAL
     // =========================================================================
 
+    function weekMap(curId) {
+      const names = { C1: 'Ciclo 1', C2: 'Ciclo 2', C3: 'Ciclo 3' };
+      return `<div class="map"><h2>Suas 36 semanas</h2><p>Toque em uma semana para abri-la. A semana atual pulsa.</p>
+        ${Object.keys(names).map(c => `<div class="row"><b>${names[c]}</b><div>${WEEKS_DATA.filter(w => w.cycle === c).map(w =>
+          `<button onclick="goWeek(${w.id})" title="${esc(w.title)}" aria-label="Semana ${w.id}: ${esc(w.title)}" style="--p:${getWeekStepCount(w.id) * 20}%" class="${w.id === curId ? 'now' : ''} ${w.isMock ? 'mock' : ''}">${w.id}</button>`).join('')}</div></div>`).join('')}
+        <button class="draw" onclick="drawReview()">Sortear tema para revisar</button><div id="draw" aria-live="polite"></div></div>`;
+    }
+
+    function goWeek(id) {
+      Object.assign(state.filters, { cycle: 'Todos', area: 'Todas', status: 'Todas', search: '' });
+      state.expandedWeek = id;
+      switchTab('schedule');
+      document.getElementById('week-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function drawReview() {
+      const done = WEEKS_DATA.filter(w => getWeekStepCount(w.id) > 0);
+      const pool = done.length ? done : WEEKS_DATA;
+      const w = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('draw').innerHTML = `<h3>Semana ${w.id}: ${esc(w.title)}</h3><p>Monte um caso e responda em voz alta:</p>
+        ${['Qual o diagnóstico?', 'Que exames pedir?', 'Como tratar?', 'Como prevenir?', 'Como acompanhar na APS?'].map(q => `<label><input type="checkbox"> ${q}</label>`).join('')}
+        <button onclick="goWeek(${w.id})">Abrir semana</button>`;
+    }
+
     function renderOverview() {
       const el = document.getElementById('tab-overview');
       const m = getGlobalMetrics();
@@ -612,6 +662,7 @@
       const offset = circ - (m.pct / 100) * circ;
 
       el.innerHTML = `
+        ${weekMap(cur.id)}
         <!-- Hero Card -->
         <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -758,7 +809,7 @@
         if (f.status === 'Só Simulados' && !w.isMock) return false;
         const q = (f.search || '').toLowerCase().trim();
         if (q) {
-          const hay = `semana ${w.id} ${w.cycle} ${w.title} ${w.areas.map(a => getAreaObj(a).name).join(' ')}`.toLowerCase();
+          const hay = `semana ${w.id} ${w.cycle} ${w.title} ${w.extras.join(' ')} ${w.areas.map(a => getAreaObj(a).name).join(' ')}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -813,7 +864,7 @@
             const done = stepsCount === 5;
             const expanded = state.expandedWeek === w.id;
             return `
-              <div class="bg-white dark:bg-navy-900 rounded-2xl border ${w.isMock ? 'border-amber-300 dark:border-amber-700/80' : done ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200/80 dark:border-slate-800'} shadow-sm overflow-hidden transition-all">
+              <div id="week-${w.id}" class="bg-white dark:bg-navy-900 rounded-2xl border ${w.isMock ? 'border-amber-300 dark:border-amber-700/80' : done ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200/80 dark:border-slate-800'} shadow-sm overflow-hidden transition-all">
                 <div onclick="toggleExpandWeek(${w.id})" class="p-4 sm:p-5 cursor-pointer hover:bg-slate-50/70 dark:hover:bg-navy-850/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div class="space-y-1.5 min-w-0">
                     <div class="flex flex-wrap items-center gap-1.5">
@@ -824,6 +875,7 @@
                       ${w.areas.map(a => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${a}</span>`).join('')}
                     </div>
                     <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${esc(w.title)}</h3>
+                    ${w.extras.length ? `<div class="flex flex-wrap gap-1.5">${w.extras.map(x => `<span class="extra">+ ${esc(x)}</span>`).join('')}</div>` : ''}
                   </div>
 
                   <div class="flex items-center gap-3 flex-shrink-0">
@@ -1011,19 +1063,25 @@
     // =========================================================================
 
     function renderAudit() {
+      const isStudy = w => !w.isMock && !w.isFinal;
+      const study = WEEKS_DATA.filter(isStudy);
+      const nRev = f => `+${WEEKS_DATA.filter(w => !isStudy(w) && f(w)).length} em revisão/simulado`;
       const el = document.getElementById('tab-audit');
 
       const compCounts = COMPETENCIES.map(c => ({
         ...c,
-        count: WEEKS_DATA.filter(w => w.competencias.includes(c.id)).length
+        count: study.filter(w => w.competencias.includes(c.id)).length,
+        rev: nRev(w => w.competencias.includes(c.id))
       }));
       const susCounts = SUS_SCENARIOS.map(s => ({
         name: s,
-        count: WEEKS_DATA.filter(w => w.cenarios_sus.includes(s)).length
+        count: study.filter(w => w.cenarios_sus.includes(s)).length,
+        rev: nRev(w => w.cenarios_sus.includes(s))
       }));
       const domCounts = ART8_DOMAINS.map(d => ({
         ...d,
-        count: WEEKS_DATA.filter(w => w.dominios_art8.includes(d.id)).length
+        count: study.filter(w => w.dominios_art8.includes(d.id)).length,
+        rev: nRev(w => w.dominios_art8.includes(d.id))
       }));
 
       const zeroGaps = [...compCounts, ...susCounts, ...domCounts].filter(x => x.count === 0).length;
@@ -1032,7 +1090,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Auditoria da Matriz Oficial (INEP)</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Contagem automática sobre todas as 36 semanas: 12 Competências Teóricas, 6 Cenários SUS e 21 Domínios do Art. 8º.</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Conta só as 32 semanas de conteúdo (sem 12, 24, 35 e 36): 15 Competências Teóricas, 6 Cenários SUS e 21 Domínios do Art. 8º.</p>
           </div>
           <div class="px-3.5 py-2 rounded-xl font-mono text-xs font-bold ${zeroGaps === 0 ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800' : 'bg-rose-50 text-rose-600 border border-rose-200'}">
             ${zeroGaps === 0 ? '✓ 100% Coberto (0 lacunas)' : `⚠ ${zeroGaps} itens com cobertura zero`}
@@ -1047,7 +1105,7 @@
               <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-850 border ${s.count === 0 ? 'border-rose-300' : 'border-slate-200/70 dark:border-slate-800'} text-center">
                 <div class="text-xs font-bold text-slate-800 dark:text-slate-200">${s.name}</div>
                 <div class="font-mono text-lg font-extrabold mt-1 ${s.count === 0 ? 'text-rose-500' : 'text-emerald-600 dark:text-emerald-400'}">${s.count}</div>
-                <div class="text-[10px] text-slate-400">semanas</div>
+                <div class="text-[10px] text-slate-400">semanas<br>${s.rev}</div>
               </div>
             `).join('')}
           </div>
@@ -1055,7 +1113,7 @@
 
         <!-- 12 Competencies -->
         <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">12 Competências Avaliadas na Prova Teórica (I–XII)</h3>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">15 Competências da Matriz (I–XV)</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             ${compCounts.map(c => `
               <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-navy-850 border ${c.count === 0 ? 'border-rose-300' : 'border-slate-200/70 dark:border-slate-800'}">
@@ -1417,6 +1475,14 @@
 
     window.onload = function() {
       applyTheme();
+      try {
+        if (!localStorage.getItem('enamed_comp_v2')) {
+          const map = { VI:'VII', VII:'VIII', VIII:'IX', IX:'XII', X:'XIII', XI:'XIV', XII:'XV' };
+          state.errors.forEach(e => e.comp = map[e.comp] || e.comp);
+          saveState();
+          localStorage.setItem('enamed_comp_v2', '1');
+        }
+      } catch (e) {}
       renderAll();
     };
   </script>
